@@ -1,13 +1,68 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 import { BrandMark } from './Header';
+import {
+  gsap,
+  SplitText,
+  MOTION_EASE,
+  ensureMotionPlugins,
+} from '../../motion/system';
 
 export function Footer() {
   const { contact, social } = siteConfig;
+  const footerRef = useRef<HTMLElement>(null);
+  const wordmarkRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const scope = footerRef.current;
+    const wordmark = wordmarkRef.current;
+    if (!scope || !wordmark || !ensureMotionPlugins()) return;
+
+    let mounted = true;
+    let split: SplitText | null = null;
+    const ctx = gsap.context(() => {}, scope);
+
+    const fontsReady =
+      typeof document !== 'undefined' && document.fonts?.ready
+        ? document.fonts.ready
+        : Promise.resolve();
+
+    fontsReady.then(() => {
+      if (!mounted || !wordmarkRef.current) return;
+      ctx.add(() => {
+        split = SplitText.create(wordmarkRef.current!, {
+          type: 'chars',
+          mask: 'chars',
+          onSplit(self) {
+            return gsap.from(self.chars, {
+              yPercent: 110,
+              duration: 0.72,
+              stagger: 0.032,
+              ease: MOTION_EASE.arch,
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: wordmarkRef.current,
+                start: 'top 98%',
+                once: true,
+              },
+            });
+          },
+        });
+      });
+    });
+
+    return () => {
+      mounted = false;
+      split?.revert();
+      ctx.revert();
+    };
+  }, []);
 
   return (
     <footer
+      ref={footerRef}
       data-theme="dark"
       className="relative overflow-hidden bg-dark-primary border-t border-white/15 text-[#9A9891]"
     >
@@ -149,9 +204,12 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Monumental Edge-to-Edge Architectural Display Wordmark */}
+        {/* Monumental Masked Display Wordmark */}
         <div aria-hidden="true" className="select-none overflow-hidden py-8 md:py-12">
-          <p className="font-display font-bold uppercase tracking-[-0.055em] leading-[0.82] text-[14.2vw] xl:text-[184px] text-[#F2F0EA]/[0.06] whitespace-nowrap">
+          <p
+            ref={wordmarkRef}
+            className="font-display font-bold uppercase tracking-[-0.055em] leading-[0.82] text-[14.2vw] xl:text-[184px] text-[#F2F0EA]/[0.06] whitespace-nowrap"
+          >
             LAUNCHLINK
           </p>
         </div>

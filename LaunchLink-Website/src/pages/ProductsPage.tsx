@@ -1,10 +1,14 @@
+import { useRef } from 'react';
 import { Section } from '../components/ui/Section';
 import { PageHero } from '../components/ui/PageHero';
 import { SeoHead } from '../components/seo/SeoHead';
 import { WebGLRevealCardGrid } from '../components/webgl/WebGLRevealCardGrid';
 import { launchLinkProducts } from '../config/productsData';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export default function ProductsPage() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  useScrollReveal(pageRef);
   const activeProducts = launchLinkProducts
     .filter((p) => p.status === 'in-development')
     .map((p) => ({
@@ -33,7 +37,7 @@ export default function ProductsPage() {
     }));
 
   return (
-    <>
+    <div ref={pageRef}>
       <SeoHead
         title="Products | LaunchLink Main & TradeFlow"
         description="Explore LaunchLink's B2B software products in development—LaunchLink Main and TradeFlow—plus future directions."
@@ -51,9 +55,13 @@ export default function ProductsPage() {
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-black/15 pb-6">
           <div>
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#575652]">
-              <span className="text-[#2938E8]">01</span> // IN PROGRESS
+              <span className="text-[#2938E8]">01</span> //{' '}
+              <span data-scramble-enter>IN PROGRESS</span>
             </p>
-            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-[#111110] sm:text-3xl">
+            <h2
+              data-split-reveal
+              className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-[#111110] sm:text-3xl"
+            >
               Active Development
             </h2>
           </div>
@@ -73,9 +81,13 @@ export default function ProductsPage() {
       <Section theme="dark" secondary>
         <div className="border-b border-white/15 pb-6">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9891]">
-            <span className="text-[#2938E8]">02</span> // EXPLORATION
+            <span className="text-[#2938E8]">02</span> //{' '}
+            <span data-scramble-enter>EXPLORATION</span>
           </p>
-          <h2 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-[#F2F0EA] sm:text-3xl">
+          <h2
+            data-split-reveal
+            className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-[#F2F0EA] sm:text-3xl"
+          >
             Future Directions
           </h2>
           <p className="mt-2 text-sm text-[#9A9891]">
@@ -90,6 +102,6 @@ export default function ProductsPage() {
           />
         </div>
       </Section>
-    </>
+    </div>
   );
 }

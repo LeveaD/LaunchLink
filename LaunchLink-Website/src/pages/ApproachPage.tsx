@@ -36,6 +36,28 @@ export default function ApproachPage() {
       />
 
       <Section theme="light">
+        {/* DrawSVG architectural methodology bus */}
+        <div data-svg-draw className="mb-8 hidden lg:block" aria-hidden="true">
+          <svg viewBox="0 0 1200 24" fill="none" className="h-6 w-full">
+            <line x1="20" y1="12" x2="1180" y2="12" stroke="#2938E8" strokeWidth="1.5" />
+            {stages.map(([num], idx) => {
+              const cx = 20 + (1160 / 7) * idx;
+              return (
+                <rect
+                  key={num}
+                  x={cx - 4}
+                  y="8"
+                  width="8"
+                  height="8"
+                  fill="#F4F3EF"
+                  stroke="#2938E8"
+                  strokeWidth="1.5"
+                />
+              );
+            })}
+          </svg>
+        </div>
+
         <div
           className="grid grid-cols-1 border-t border-l border-black/15 md:grid-cols-2 lg:grid-cols-4"
           data-reveal-group
@@ -48,7 +70,10 @@ export default function ApproachPage() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[#575652] group-hover:text-[#2938E8] transition-colors">
+                  <span
+                    data-scramble-enter
+                    className="font-mono text-xs font-semibold text-[#575652] group-hover:text-[#2938E8] transition-colors"
+                  >
                     {num} /
                   </span>
                   <span className="h-1.5 w-1.5 bg-black/15 group-hover:bg-[#2938E8] transition-colors" aria-hidden="true" />

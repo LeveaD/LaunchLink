@@ -26,14 +26,18 @@ export default function AboutPage() {
 
       <Section theme="light">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-6" data-reveal>
+          <div className="lg:col-span-6">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#575652]">
-              <span className="text-[#2938E8]">01</span> // PURPOSE
+              <span className="text-[#2938E8]">01</span> //{' '}
+              <span data-scramble-enter>PURPOSE</span>
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[#111110]">
+            <h2
+              data-split-reveal
+              className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[#111110]"
+            >
               Bridging Operations and Software
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#575652]">
+            <p data-split-scrub className="mt-4 text-base leading-relaxed text-[#111110]">
               Many businesses know they have operational bottlenecks—disconnected spreadsheets, manual order tracking, or rigid software—but struggle to find a technology partner who takes the time to understand how their business actually works. LaunchLink exists to close that gap.
             </p>
           </div>

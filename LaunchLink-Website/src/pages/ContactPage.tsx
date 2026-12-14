@@ -252,7 +252,10 @@ export default function ContactPage() {
 
           <div className="lg:col-span-5" data-reveal>
             <div className="rounded-[2px] border border-white/15 bg-dark-card p-7 md:p-8 text-[#F2F0EA]">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9891]">
+              <p
+                data-scramble-enter
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9891]"
+              >
                 INTAKE DOSSIER // DIRECT
               </p>
               <h2 className="mt-2 font-display text-xl font-semibold text-[#F2F0EA]">Direct Contact</h2>

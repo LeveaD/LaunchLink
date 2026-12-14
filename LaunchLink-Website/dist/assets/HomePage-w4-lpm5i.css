@@ -1,1 +1,0 @@
-[data-effect=caustics]{position:relative}[data-effect=caustics][data-webgl-pending=true] [data-line]:not(.is-ready){visibility:hidden}[data-effect=caustics].is-masked [data-line]{color:transparent}[data-effect=caustics] .gl-text{position:absolute;pointer-events:none;display:none}[data-effect=caustics] .gl-text.is-visible{display:block}

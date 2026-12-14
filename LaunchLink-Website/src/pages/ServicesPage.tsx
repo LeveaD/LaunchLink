@@ -74,7 +74,10 @@ export default function ServicesPage() {
                     {s.title}
                   </h2>
                 </div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]">
+                <span
+                  data-scramble-enter
+                  className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]"
+                >
                   SPEC // SVC.0{idx + 1}
                 </span>
               </div>

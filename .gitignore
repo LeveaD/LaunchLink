@@ -1,0 +1,20 @@
+# Cloned reference material (kept local only)
+reference/
+
+# Dependencies & caches
+**/node_modules/
+**/.vite/
+*.tsbuildinfo
+
+# Build outputs
+**/dist/
+
+# Logs & local environment
+*.log
+.env
+.env.local
+.env.*.local
+
+# OS junk
+.DS_Store
+Thumbs.db

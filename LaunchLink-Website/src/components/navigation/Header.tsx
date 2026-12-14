@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { ThemePolarity } from '../../types';
+import { gsap, MOTION_EASE, ensureMotionPlugins } from '../../motion/system';
 
 const primaryLinks = [
   { label: 'Services', to: '/services' },
@@ -43,16 +44,51 @@ export function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const companyMenuRef = useRef<HTMLDivElement>(null);
+  const desktopNavListRef = useRef<HTMLDivElement>(null);
+  const activeBarRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     setMobileOpen(false);
     setCompanyOpen(false);
   }, [location.pathname]);
 
+  // Kinetic sliding hairline under active primary desktop route
+  useEffect(() => {
+    const listEl = desktopNavListRef.current;
+    const barEl = activeBarRef.current;
+    if (!listEl || !barEl) return;
+
+    const activeLink = listEl.querySelector<HTMLElement>('a[aria-current="page"]');
+    if (!activeLink) {
+      if (ensureMotionPlugins()) {
+        gsap.to(barEl, { opacity: 0, duration: 0.2 });
+      } else {
+        barEl.style.opacity = '0';
+      }
+      return;
+    }
+
+    const x = activeLink.offsetLeft;
+    const width = activeLink.offsetWidth;
+    if (ensureMotionPlugins()) {
+      gsap.to(barEl, {
+        x,
+        width,
+        opacity: 1,
+        duration: 0.36,
+        ease: MOTION_EASE.mech,
+      });
+    } else {
+      barEl.style.transform = `translateX(${x}px)`;
+      barEl.style.width = `${width}px`;
+      barEl.style.opacity = '1';
+    }
+  }, [location.pathname]);
+
   useEffect(() => {
     const syncPolarity = () => {
       const sections = document.querySelectorAll<HTMLElement>('[data-theme]');
-      const probeY = 38;
+      const probeY = 80;
       let nextTheme: ThemePolarity = 'dark';
       for (const sec of sections) {
         const rect = sec.getBoundingClientRect();
@@ -144,34 +180,41 @@ export function Header() {
             <span>LaunchLink</span>
           </Link>
 
-          {/* Desktop Navigation — Direct Hairline Plane */}
+          {/* Desktop Navigation — Direct Hairline Plane with Kinetic Active Rule */}
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
-            {primaryLinks.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `relative py-1 text-[13px] font-medium tracking-[0.01em] transition-colors duration-150 ${
-                    isActive
-                      ? isLight
-                        ? 'text-[#111110]'
-                        : 'text-[#F2F0EA]'
-                      : isLight
-                        ? 'text-[#575652] hover:text-[#111110]'
-                        : 'text-[#9A9891] hover:text-[#F2F0EA]'
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <span className="inline-flex items-center gap-1.5">
-                    {isActive && (
-                      <span className="h-1.5 w-1.5 bg-[#2938E8]" aria-hidden="true" />
-                    )}
-                    <span>{item.label}</span>
-                  </span>
-                )}
-              </NavLink>
-            ))}
+            <div ref={desktopNavListRef} className="relative flex items-center gap-7">
+              <span
+                ref={activeBarRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-1.5 left-0 h-[1.5px] bg-[#2938E8] opacity-0"
+              />
+              {primaryLinks.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `relative py-1 text-[13px] font-medium tracking-[0.01em] transition-colors duration-150 ${
+                      isActive
+                        ? isLight
+                          ? 'text-[#111110]'
+                          : 'text-[#F2F0EA]'
+                        : isLight
+                          ? 'text-[#575652] hover:text-[#111110]'
+                          : 'text-[#9A9891] hover:text-[#F2F0EA]'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <span className="inline-flex items-center gap-1.5">
+                      {isActive && (
+                        <span className="h-1.5 w-1.5 bg-[#2938E8]" aria-hidden="true" />
+                      )}
+                      <span>{item.label}</span>
+                    </span>
+                  )}
+                </NavLink>
+              ))}
+            </div>
 
             <div className="relative" ref={companyMenuRef}>
               <button
