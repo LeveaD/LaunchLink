@@ -1,0 +1,4 @@
+# Staging / Unconfigured Domain Default:
+# Prevent search engine indexing until the official production domain is confirmed.
+User-agent: *
+Disallow: /
