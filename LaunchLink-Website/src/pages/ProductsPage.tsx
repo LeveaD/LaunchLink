@@ -1,4 +1,5 @@
 import { Section } from '../components/ui/Section';
+import { PageHero } from '../components/ui/PageHero';
 import { SeoHead } from '../components/seo/SeoHead';
 import { WebGLRevealCardGrid } from '../components/webgl/WebGLRevealCardGrid';
 import { launchLinkProducts } from '../config/productsData';
@@ -38,18 +39,28 @@ export default function ProductsPage() {
         description="Explore LaunchLink's B2B software products in development—LaunchLink Main and TradeFlow—plus future directions."
         path="/products"
       />
-      <Section theme="dark">
-        <p className="font-mono text-xs uppercase tracking-wider text-brand-cyan">PRODUCTS</p>
-        <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
-          Our Product Portfolio & Direction.
-        </h1>
-        <p className="mt-5 max-w-3xl text-lg text-slate-300">
-          Alongside custom engineering for businesses, LaunchLink is building focused B2B software products. We communicate our product statuses transparently.
-        </p>
-      </Section>
+
+      <PageHero
+        index="05"
+        eyebrow="PRODUCTS"
+        title="Our Product Portfolio & Direction."
+        description="Alongside custom engineering for businesses, LaunchLink is building focused B2B software products. We communicate our product statuses transparently."
+      />
 
       <Section theme="light">
-        <h2 className="font-display text-2xl font-semibold">Active Development</h2>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-brand-primary">
+              01 // IN PROGRESS
+            </p>
+            <h2 className="mt-1.5 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+              Active Development
+            </h2>
+          </div>
+          <span className="font-mono text-xs text-slate-500">
+            Hover or tap any card to inspect details
+          </span>
+        </div>
         <div className="mt-6">
           <WebGLRevealCardGrid
             theme="light"
@@ -59,11 +70,16 @@ export default function ProductsPage() {
         </div>
       </Section>
 
-      <Section theme="dark" secondary>
-        <h2 className="font-display text-2xl font-semibold">Future Directions</h2>
-        <p className="mt-2 text-sm text-slate-400">
-          Planned future software directions. Early concepts—not currently available products.
-        </p>
+      <Section theme="dark" secondary blueprint>
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-cyan">
+            02 // EXPLORATION
+          </p>
+          <h2 className="mt-1.5 font-display text-2xl font-bold sm:text-3xl">Future Directions</h2>
+          <p className="mt-2 text-sm text-slate-400">
+            Planned future software directions. Early concepts—not currently available products.
+          </p>
+        </div>
         <div className="mt-6">
           <WebGLRevealCardGrid
             theme="dark"

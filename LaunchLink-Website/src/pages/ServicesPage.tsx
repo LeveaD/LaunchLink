@@ -1,7 +1,9 @@
+import { useRef } from 'react';
 import { Section } from '../components/ui/Section';
-import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
+import { PageHero } from '../components/ui/PageHero';
 import { SeoHead } from '../components/seo/SeoHead';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const services = [
   {
@@ -37,51 +39,77 @@ const services = [
 ];
 
 export default function ServicesPage() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  useScrollReveal(pageRef);
+
   return (
-    <>
+    <div ref={pageRef}>
       <SeoHead
         title="Services | Custom Software, SaaS & Process Improvement"
         description="Custom software development, business process improvement, industrial solutions, SaaS MVPs, and system integration."
         path="/services"
       />
-      <Section theme="dark">
-        <p className="font-mono text-xs uppercase tracking-wider text-brand-cyan">SERVICES</p>
-        <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
-          Software & Systems Engineering Services.
-        </h1>
-        <p className="mt-5 max-w-3xl text-lg text-slate-300">
-          Practical engineering grounded in business process understanding—designed for businesses that need reliable systems, not generic templates.
-        </p>
-      </Section>
+
+      <PageHero
+        index="02"
+        eyebrow="SERVICES"
+        title="Software & Systems Engineering Services."
+        description="Practical engineering grounded in business process understanding—designed for businesses that need reliable systems, not generic templates."
+      />
 
       <Section theme="light">
-        <div className="space-y-6">
+        <div className="space-y-6" data-reveal-group>
           {services.map((s, idx) => (
-            <Card key={s.title} theme="light">
-              <span className="font-mono text-xs text-brand-primary">0{idx + 1} /</span>
-              <h2 className="mt-1 font-display text-2xl font-semibold">{s.title}</h2>
-              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3 text-sm text-slate-600">
-                <div>
-                  <p className="font-semibold text-slate-900">What it means</p>
-                  <p className="mt-1">{s.what}</p>
+            <div
+              key={s.title}
+              data-reveal-item
+              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:border-slate-300 hover:shadow-[0_14px_34px_-14px_rgba(15,23,42,0.12)]"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-slate-50/70 px-6 py-4 md:px-8">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-semibold text-brand-primary">
+                    0{idx + 1} /
+                  </span>
+                  <h2 className="font-display text-xl font-semibold text-slate-900 sm:text-2xl">
+                    {s.title}
+                  </h2>
                 </div>
-                <div>
-                  <p className="font-semibold text-slate-900">Problems addressed</p>
-                  <p className="mt-1">{s.problems}</p>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  SPEC // SVC-0{idx + 1}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 divide-y divide-slate-200 md:grid-cols-3 md:divide-x md:divide-y-0 text-sm text-slate-600">
+                <div className="p-6 md:p-7">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                    What it means
+                  </p>
+                  <p className="mt-2 leading-relaxed text-slate-700">{s.what}</p>
                 </div>
-                <div>
-                  <p className="font-semibold text-slate-900">Potential deliverables</p>
-                  <p className="mt-1">{s.deliverables}</p>
+                <div className="p-6 md:p-7">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                    Problems addressed
+                  </p>
+                  <p className="mt-2 leading-relaxed text-slate-700">{s.problems}</p>
+                </div>
+                <div className="bg-slate-50/50 p-6 md:p-7">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-brand-primary">
+                    Potential deliverables
+                  </p>
+                  <p className="mt-2 leading-relaxed text-slate-800">{s.deliverables}</p>
                 </div>
               </div>
-            </Card>
+            </div>
           ))}
         </div>
-        <div className="mt-10">
+
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8" data-reveal>
+          <p className="text-sm font-medium text-slate-700">
+            Not sure which service scope fits your current bottleneck? Let&apos;s map it together.
+          </p>
           <Button to="/contact">Request Software Development →</Button>
         </div>
       </Section>
-    </>
+    </div>
   );
 }
-

@@ -1,7 +1,9 @@
+import { useRef } from 'react';
 import { Section } from '../components/ui/Section';
-import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
+import { PageHero } from '../components/ui/PageHero';
 import { SeoHead } from '../components/seo/SeoHead';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const solutions = [
   ['Workflow Digitization', 'Turning paper forms, verbal handoffs, and scattered spreadsheets into structured digital workflows.'],
@@ -14,38 +16,53 @@ const solutions = [
 ];
 
 export default function SolutionsPage() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  useScrollReveal(pageRef);
+
   return (
-    <>
+    <div ref={pageRef}>
       <SeoHead
         title="Solutions | Workflow Digitization & Automation"
         description="Workflow digitization, business automation, inventory visibility, and system integration built around your operations."
         path="/solutions"
       />
-      <Section theme="dark">
-        <p className="font-mono text-xs uppercase tracking-wider text-brand-cyan">SOLUTIONS</p>
-        <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
-          Practical Solutions for Operational Bottlenecks.
-        </h1>
-        <p className="mt-5 max-w-3xl text-lg text-slate-300">
-          Instead of forcing your business into rigid, generic software, we design solutions around how your operations actually work.
-        </p>
-      </Section>
+
+      <PageHero
+        index="04"
+        eyebrow="SOLUTIONS"
+        title="Practical Solutions for Operational Bottlenecks."
+        description="Instead of forcing your business into rigid, generic software, we design solutions around how your operations actually work."
+      />
 
       <Section theme="light">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200"
+          data-reveal-group
+        >
           {solutions.map(([title, desc], idx) => (
-            <Card key={title} theme="light">
-              <span className="font-mono text-xs text-brand-primary">0{idx + 1}</span>
-              <h2 className="mt-1 font-display text-xl font-semibold">{title}</h2>
-              <p className="mt-2 text-sm text-slate-600">{desc}</p>
-            </Card>
+            <div
+              key={title}
+              data-reveal-item
+              className={`bg-white p-7 md:p-8 transition-colors hover:bg-slate-50/90 ${
+                idx === solutions.length - 1 ? 'md:col-span-2' : ''
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs font-semibold text-brand-primary">
+                  SOL // 0{idx + 1}
+                </span>
+                <span className="h-1.5 w-1.5 rounded-full bg-slate-300" aria-hidden="true" />
+              </div>
+              <h2 className="mt-3 font-display text-xl font-semibold text-slate-900">{title}</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{desc}</p>
+            </div>
           ))}
         </div>
-        <div className="mt-10">
+
+        <div className="mt-10" data-reveal>
           <Button to="/contact">Explore a Custom Solution →</Button>
         </div>
       </Section>
-    </>
+    </div>
   );
 }
-

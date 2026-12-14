@@ -1,7 +1,10 @@
+import { useRef } from 'react';
 import { Section } from '../components/ui/Section';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
+import { PageHero } from '../components/ui/PageHero';
 import { SeoHead } from '../components/seo/SeoHead';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const stages = [
   ['01', 'Understand', 'Listen to your business context, goals, and constraints.', 'Initial Discovery Summary'],
@@ -15,39 +18,52 @@ const stages = [
 ];
 
 export default function ApproachPage() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  useScrollReveal(pageRef);
+
   return (
-    <>
+    <div ref={pageRef}>
       <SeoHead
         title="Our Approach | 8-Stage Engineering Methodology"
         description="From understanding your business to deployment and support: explore LaunchLink's disciplined 8-stage process."
         path="/approach"
       />
-      <Section theme="dark">
-        <p className="font-mono text-xs uppercase tracking-wider text-brand-cyan">OUR APPROACH</p>
-        <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
-          From Business Understanding to Working Systems.
-        </h1>
-        <p className="mt-5 max-w-3xl text-lg text-slate-300">
-          Good software starts with understanding the business—not rushing to write code. Our 8-stage process adapts to each engagement&apos;s actual scope.
-        </p>
-      </Section>
+
+      <PageHero
+        index="06"
+        eyebrow="OUR APPROACH"
+        title="From Business Understanding to Working Systems."
+        description="Good software starts with understanding the business—not rushing to write code. Our 8-stage process adapts to each engagement's actual scope."
+      />
 
       <Section theme="light">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4" data-reveal-group>
           {stages.map(([num, title, desc, deliv]) => (
-            <Card key={num} theme="light">
-              <span className="font-mono text-xs text-brand-primary">{num} /</span>
-              <h2 className="mt-1 font-display text-xl font-semibold">{title}</h2>
-              <p className="mt-2 text-sm text-slate-600">{desc}</p>
-              <p className="mt-4 font-mono text-[11px] text-slate-500">Deliverable: {deliv}</p>
+            <Card key={num} theme="light" className="flex flex-col justify-between">
+              <div data-reveal-item>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-semibold text-brand-primary">
+                    {num} /
+                  </span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-primary/30 group-hover:bg-brand-primary transition-colors" aria-hidden="true" />
+                </div>
+                <h2 className="mt-3 font-display text-xl font-semibold text-slate-900">{title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{desc}</p>
+              </div>
+              <div className="mt-5 border-t border-slate-100 pt-3">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                  DELIVERABLE
+                </p>
+                <p className="mt-0.5 font-mono text-[11px] font-medium text-slate-700">{deliv}</p>
+              </div>
             </Card>
           ))}
         </div>
-        <div className="mt-10">
+
+        <div className="mt-10" data-reveal>
           <Button to="/contact">Start with Stage 01: Understand →</Button>
         </div>
       </Section>
-    </>
+    </div>
   );
 }
-
