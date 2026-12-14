@@ -36,31 +36,35 @@ export default function SolutionsPage() {
 
       <Section theme="light">
         <div
-          className="grid grid-cols-1 md:grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200"
+          className="grid grid-cols-1 border-t border-l border-black/15 md:grid-cols-2 group/sols"
           data-reveal-group
         >
           {solutions.map(([title, desc], idx) => (
             <div
               key={title}
               data-reveal-item
-              className={`bg-white p-7 md:p-8 transition-colors hover:bg-slate-50/90 ${
+              className={`border-r border-b border-black/15 bg-light-primary p-7 md:p-9 transition-all hover:bg-light-secondary lg:group-hover/sols:opacity-50 hover:!opacity-100 ${
                 idx === solutions.length - 1 ? 'md:col-span-2' : ''
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-semibold text-brand-primary">
+                <span className="font-mono text-xs font-semibold text-[#575652]">
                   SOL // 0{idx + 1}
                 </span>
-                <span className="h-1.5 w-1.5 rounded-full bg-slate-300" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 bg-black/20" aria-hidden="true" />
               </div>
-              <h2 className="mt-3 font-display text-xl font-semibold text-slate-900">{title}</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{desc}</p>
+              <h2 className="mt-4 font-display text-xl font-semibold tracking-[-0.02em] text-[#111110]">
+                {title}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#575652]">{desc}</p>
             </div>
           ))}
         </div>
 
         <div className="mt-10" data-reveal>
-          <Button to="/contact">Explore a Custom Solution →</Button>
+          <Button to="/contact" variant="primary" arrow>
+            Explore a Custom Solution
+          </Button>
         </div>
       </Section>
     </div>

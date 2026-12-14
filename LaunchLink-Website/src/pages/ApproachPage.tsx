@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { Section } from '../components/ui/Section';
-import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { PageHero } from '../components/ui/PageHero';
 import { SeoHead } from '../components/seo/SeoHead';
@@ -37,31 +36,42 @@ export default function ApproachPage() {
       />
 
       <Section theme="light">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+        <div
+          className="grid grid-cols-1 border-t border-l border-black/15 md:grid-cols-2 lg:grid-cols-4"
+          data-reveal-group
+        >
           {stages.map(([num, title, desc, deliv]) => (
-            <Card key={num} theme="light" className="flex flex-col justify-between">
-              <div data-reveal-item>
+            <div
+              key={num}
+              data-reveal-item
+              className="group flex flex-col justify-between border-r border-b border-black/15 bg-light-primary p-6 md:p-7 transition-colors hover:bg-light-secondary"
+            >
+              <div>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-brand-primary">
+                  <span className="font-mono text-xs font-semibold text-[#575652] group-hover:text-[#2938E8] transition-colors">
                     {num} /
                   </span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand-primary/30 group-hover:bg-brand-primary transition-colors" aria-hidden="true" />
+                  <span className="h-1.5 w-1.5 bg-black/15 group-hover:bg-[#2938E8] transition-colors" aria-hidden="true" />
                 </div>
-                <h2 className="mt-3 font-display text-xl font-semibold text-slate-900">{title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{desc}</p>
+                <h2 className="mt-4 font-display text-xl font-semibold tracking-[-0.02em] text-[#111110]">
+                  {title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#575652]">{desc}</p>
               </div>
-              <div className="mt-5 border-t border-slate-100 pt-3">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              <div className="mt-6 border-t border-black/10 pt-3">
+                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#575652]">
                   DELIVERABLE
                 </p>
-                <p className="mt-0.5 font-mono text-[11px] font-medium text-slate-700">{deliv}</p>
+                <p className="mt-0.5 font-mono text-[11px] font-medium text-[#111110]">{deliv}</p>
               </div>
-            </Card>
+            </div>
           ))}
         </div>
 
         <div className="mt-10" data-reveal>
-          <Button to="/contact">Start with Stage 01: Understand →</Button>
+          <Button to="/contact" variant="primary" arrow>
+            Start with Stage 01: Understand
+          </Button>
         </div>
       </Section>
     </div>

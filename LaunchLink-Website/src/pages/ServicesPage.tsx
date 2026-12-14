@@ -58,56 +58,66 @@ export default function ServicesPage() {
       />
 
       <Section theme="light">
-        <div className="space-y-6" data-reveal-group>
+        <div className="divide-y divide-black/15 border-y border-black/15" data-reveal-group>
           {services.map((s, idx) => (
             <div
               key={s.title}
               data-reveal-item
-              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:border-slate-300 hover:shadow-[0_14px_34px_-14px_rgba(15,23,42,0.12)]"
+              className="group transition-colors hover:bg-light-secondary/60"
             >
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-slate-50/70 px-6 py-4 md:px-8">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs font-semibold text-brand-primary">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/10 px-4 py-5 md:px-6">
+                <div className="flex items-center gap-4">
+                  <span className="font-mono text-xs font-semibold text-[#575652] group-hover:text-[#2938E8] transition-colors">
                     0{idx + 1} /
                   </span>
-                  <h2 className="font-display text-xl font-semibold text-slate-900 sm:text-2xl">
+                  <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#111110] sm:text-2xl">
                     {s.title}
                   </h2>
                 </div>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                  SPEC // SVC-0{idx + 1}
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]">
+                  SPEC // SVC.0{idx + 1}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 divide-y divide-slate-200 md:grid-cols-3 md:divide-x md:divide-y-0 text-sm text-slate-600">
-                <div className="p-6 md:p-7">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+              <div className="grid grid-cols-1 divide-y divide-black/10 md:grid-cols-3 md:divide-x md:divide-y-0 text-sm">
+                <div className="p-4 md:p-6">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#575652]">
                     What it means
                   </p>
-                  <p className="mt-2 leading-relaxed text-slate-700">{s.what}</p>
+                  <p className="mt-2 leading-relaxed text-[#111110]">{s.what}</p>
                 </div>
-                <div className="p-6 md:p-7">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <div className="p-4 md:p-6">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#575652]">
                     Problems addressed
                   </p>
-                  <p className="mt-2 leading-relaxed text-slate-700">{s.problems}</p>
+                  <p className="mt-2 leading-relaxed text-[#575652]">{s.problems}</p>
                 </div>
-                <div className="bg-slate-50/50 p-6 md:p-7">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-brand-primary">
+                <div className="bg-light-secondary/50 p-4 md:p-6">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#2938E8]">
                     Potential deliverables
                   </p>
-                  <p className="mt-2 leading-relaxed text-slate-800">{s.deliverables}</p>
+                  <p className="mt-2 leading-relaxed text-[#111110]">{s.deliverables}</p>
                 </div>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8" data-reveal>
-          <p className="text-sm font-medium text-slate-700">
-            Not sure which service scope fits your current bottleneck? Let&apos;s map it together.
-          </p>
-          <Button to="/contact">Request Software Development →</Button>
+        <div
+          data-reveal
+          className="mt-12 flex flex-col justify-between gap-6 border border-black/15 bg-light-secondary p-6 md:flex-row md:items-center md:p-8"
+        >
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]">
+              ENGAGEMENT INTAKE
+            </p>
+            <p className="mt-1 font-display text-xl font-semibold text-[#111110]">
+              Ready to map your operational bottlenecks?
+            </p>
+          </div>
+          <Button to="/contact" variant="primary" arrow>
+            Discuss Your Project
+          </Button>
         </div>
       </Section>
     </div>

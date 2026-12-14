@@ -38,8 +38,8 @@ function canSupportWebGL2(): boolean {
 }
 
 function getSurfaceSRGB(theme: ThemePolarity): [number, number, number] {
-  // Raw sRGB floats matching LaunchLink tokens (--surface-dark-card: #161f33, --bg-light-primary: #ffffff)
-  return theme === 'dark' ? [22 / 255, 31 / 255, 51 / 255] : [1, 1, 1];
+  // Raw sRGB floats synced to Swiss Carbon Obsidian (#111110) and Warm Paper (#F4F3EF)
+  return theme === 'dark' ? [17 / 255, 17 / 255, 16 / 255] : [244 / 255, 243 / 255, 239 / 255];
 }
 
 export function WebGLRevealCardGrid({
@@ -121,7 +121,7 @@ export function WebGLRevealCardGrid({
               </div>
               <p
                 className={`mt-4 text-sm ${
-                  theme === 'dark' ? 'text-slate-300' : 'text-slate-600'
+                  theme === 'dark' ? 'text-[#9A9891]' : 'text-[#575652]'
                 }`}
               >
                 {item.summary}
@@ -129,7 +129,7 @@ export function WebGLRevealCardGrid({
               {item.availabilityNote && (
                 <p
                   className={`mt-3 font-mono text-xs ${
-                    theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                    theme === 'dark' ? 'text-[#5E5D58]' : 'text-[#575652]'
                   }`}
                 >
                   {item.availabilityNote}
@@ -154,12 +154,12 @@ export function WebGLRevealCardGrid({
 
   const isDark = theme === 'dark';
   const restingSurfaceClass = isDark
-    ? 'bg-dark-card border border-white/10 text-slate-50'
-    : 'bg-white border border-slate-200 text-slate-900';
+    ? 'bg-dark-card border border-white/15 text-[#F2F0EA]'
+    : 'bg-light-primary border border-black/15 text-[#111110]';
   const revealedSurfaceClass = isDark
-    ? 'bg-dark-card border border-brand-primary/50 text-slate-50'
-    : 'bg-white border border-slate-300 shadow-md text-slate-900';
-  const gridHairlineColor = isDark ? 'rgba(148, 163, 184, 0.08)' : 'rgba(15, 23, 42, 0.05)';
+    ? 'bg-dark-card border border-[#2938E8] text-[#F2F0EA]'
+    : 'bg-light-primary border border-[#111110] text-[#111110]';
+  const gridHairlineColor = isDark ? 'rgba(242, 240, 234, 0.045)' : 'rgba(17, 17, 16, 0.055)';
 
   return (
     <div ref={gridRef} className={`relative grid ${columnsClassName}`}>
@@ -172,7 +172,7 @@ export function WebGLRevealCardGrid({
               cardRefs.current[idx] = el;
             }}
             data-webgl-card={item.id}
-            className="relative grid min-h-[260px] grid-cols-1 rounded-xl"
+            className="relative grid min-h-[268px] grid-cols-1 rounded-[2px]"
           >
             {/* Resting Architectural Surface */}
             <div
@@ -180,7 +180,7 @@ export function WebGLRevealCardGrid({
                 restingRefs.current[idx] = el;
               }}
               aria-hidden="true"
-              className={`relative col-start-1 row-start-1 z-10 flex flex-col justify-between overflow-hidden rounded-xl p-6 md:p-8 ${restingSurfaceClass}`}
+              className={`relative col-start-1 row-start-1 z-10 flex flex-col justify-between overflow-hidden rounded-[2px] p-6 md:p-8 ${restingSurfaceClass}`}
             >
               <div
                 data-paint-grid={gridHairlineColor}
@@ -193,7 +193,7 @@ export function WebGLRevealCardGrid({
               <div className="relative flex items-center justify-between gap-4">
                 <span
                   className={`font-mono text-xs uppercase tracking-wider ${
-                    isDark ? 'text-brand-cyan' : 'text-brand-primary'
+                    isDark ? 'text-[#9A9891]' : 'text-[#575652]'
                   }`}
                 >
                   {item.index} // {item.category}
@@ -209,7 +209,7 @@ export function WebGLRevealCardGrid({
               <div className="relative flex items-center justify-between">
                 <span
                   className={`font-mono text-xs ${
-                    isDark ? 'text-slate-400' : 'text-slate-500'
+                    isDark ? 'text-[#5E5D58]' : 'text-[#575652]'
                   }`}
                 >
                   Hover or tap to inspect
@@ -222,7 +222,7 @@ export function WebGLRevealCardGrid({
               ref={(el) => {
                 revealedRefs.current[idx] = el;
               }}
-              className={`relative col-start-1 row-start-1 flex flex-col justify-between rounded-xl p-6 md:p-8 ${revealedSurfaceClass} ${
+              className={`relative col-start-1 row-start-1 flex flex-col justify-between rounded-[2px] p-6 md:p-8 ${revealedSurfaceClass} ${
                 isSettled ? 'z-20 pointer-events-auto' : 'z-0 pointer-events-none'
               }`}
             >
@@ -233,7 +233,7 @@ export function WebGLRevealCardGrid({
                 </div>
                 <p
                   className={`mt-4 text-sm leading-relaxed ${
-                    isDark ? 'text-slate-300' : 'text-slate-600'
+                    isDark ? 'text-[#9A9891]' : 'text-[#575652]'
                   }`}
                 >
                   {item.summary}
@@ -241,7 +241,7 @@ export function WebGLRevealCardGrid({
                 {item.availabilityNote && (
                   <p
                     className={`mt-3 font-mono text-xs ${
-                      isDark ? 'text-slate-400' : 'text-slate-500'
+                      isDark ? 'text-[#5E5D58]' : 'text-[#575652]'
                     }`}
                   >
                     {item.availabilityNote}

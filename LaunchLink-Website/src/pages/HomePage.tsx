@@ -1,26 +1,25 @@
 import { useRef, useState } from 'react';
-import {
-  ArrowRight,
-  Layers,
-  Cpu,
-  Workflow,
-  Factory,
-  Package,
-  Store,
-  Building2,
-  Rocket,
-  ChevronRight,
-} from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Plus, Minus } from 'lucide-react';
 import { Section } from '../components/ui/Section';
-import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { HeroTopologyPanel } from '../components/ui/HeroTopologyPanel';
 import { SeoHead } from '../components/seo/SeoHead';
 import { WebGLHeroHeading } from '../components/webgl/WebGLHeroHeading';
 import { WebGLRevealCardGrid } from '../components/webgl/WebGLRevealCardGrid';
 import { launchLinkProducts } from '../config/productsData';
-import { siteConfig } from '../config/siteConfig';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+
+const HERO_HEADLINE_LINES = [
+  'Practical Software &',
+  'Systems Engineered for',
+  'Real Business Operations.',
+];
+
+const HERO_COORDINATES = [
+  { num: '01', label: 'DIAGNOSE', detail: 'Workflow audits' },
+  { num: '02', label: 'ARCHITECT', detail: 'Data schemas' },
+  { num: '03', label: 'DELIVER', detail: 'Working software' },
+];
 
 const operationalProblems = [
   {
@@ -49,24 +48,46 @@ const operationalProblems = [
   },
 ];
 
-const engineeringPillars = [
+const services = [
   {
-    step: '01',
-    label: 'DIAGNOSE',
-    title: 'Diagnose Operational Reality',
-    desc: 'We map how your business actually moves information, materials, and decisions before proposing software.',
+    code: 'SVC.01',
+    title: 'Custom Software Development',
+    summary:
+      'Tailored applications built for your exact operational workflows—replacing fragile spreadsheets and workarounds with dependable systems.',
+    deliverables: ['Requirements Spec', 'Clean Schema', 'Web App'],
+    scope: 'Full discovery mapping, normalized data architecture, role-based permissions, and production deployment.',
   },
   {
-    step: '02',
-    label: 'ARCHITECT',
-    title: 'Architect Practical Systems',
-    desc: 'We design clean, maintainable databases and workflows tailored to your team’s real capacity.',
+    code: 'SVC.02',
+    title: 'Business Process Improvement',
+    summary:
+      'Mapping and simplifying manual processes before digitizing them—removing duplicate entry and slow handoffs first.',
+    deliverables: ['Workflow Map', 'Bottleneck Audit', 'Digitization Plan'],
+    scope: 'Root-cause friction diagnostics across billing, purchasing, inventory, and reporting chains.',
   },
   {
-    step: '03',
-    label: 'DELIVER',
-    title: 'Deliver Working Software',
-    desc: 'We build, test, and deploy focused applications that reduce friction and improve visibility.',
+    code: 'SVC.03',
+    title: 'Industrial & Operational Solutions',
+    summary:
+      'Practical software for manufacturing, inventory, and floor-to-office visibility.',
+    deliverables: ['Floor Dashboards', 'Batch Logs', 'Stock Telemetry'],
+    scope: 'Job card tracking, material movement ledgers, and live order visibility built for industrial floors.',
+  },
+  {
+    code: 'SVC.04',
+    title: 'SaaS & Product Development',
+    summary:
+      'Scoping, architecture, and MVP engineering for startups and new digital products.',
+    deliverables: ['Product Scope', 'API Architecture', 'Working MVP'],
+    scope: 'Focused first-release architecture with clean multi-tenant foundations and predictable iteration cycles.',
+  },
+  {
+    code: 'SVC.05',
+    title: 'System Architecture & Integration',
+    summary:
+      'Connecting disconnected tools into a reliable, unified workflow.',
+    deliverables: ['System Diagram', 'Schema Contract', 'API Bridge'],
+    scope: 'Automated synchronization between accounting, CRM, ordering, and fulfillment endpoints.',
   },
 ];
 
@@ -76,49 +97,58 @@ const industries = [
     code: '01',
     label: 'Manufacturing',
     focus: 'Production & Floor Visibility',
-    icon: Factory,
     summary:
       'Lightweight production tracking, inventory movement logs, and floor-to-office visibility without disrupting operations.',
+    metricLabel: 'PRIMARY DOMAIN // JOB CARDS & MATERIAL LEDGERS',
   },
   {
     id: 'distribution',
     code: '02',
     label: 'Distribution & Wholesale',
     focus: 'B2B Ordering & Dispatch',
-    icon: Package,
     summary:
       'Structured B2B ordering portals, live stock visibility, and automated order-to-dispatch handoffs.',
+    metricLabel: 'PRIMARY DOMAIN // SKU INVENTORY & DISPATCH SYNC',
   },
   {
     id: 'retail',
     code: '03',
     label: 'Retail',
-    focus: 'Stock & Supplier Coordination',
-    icon: Store,
+    focus: 'Inventory & Supplier Flow',
     summary:
-      'Unified stock alerts, supplier order tracking, and simplified daily reconciliation.',
+      'Connected inventory alerts, supplier reordering workflows, and clear daily operational summaries.',
+    metricLabel: 'PRIMARY DOMAIN // REORDER RULES & RECONCILIATION',
   },
   {
     id: 'smes',
     code: '04',
     label: 'SMEs',
-    focus: 'Spreadsheet Replacement',
-    icon: Building2,
+    focus: 'Bespoke Operations',
     summary:
-      'Focused custom applications built around your exact team size—replacing scattered spreadsheets.',
+      'Focused systems built around how your team actually works—not bloated enterprise platforms.',
+    metricLabel: 'PRIMARY DOMAIN // BESPOKE WORKFLOW TOOLS',
   },
   {
     id: 'startups',
     code: '05',
     label: 'Startups',
-    focus: 'SaaS Scoping & MVP Build',
-    icon: Rocket,
+    focus: 'Structured MVP Engineering',
     summary:
-      'Disciplined MVP scoping, clean B2B SaaS architecture, and rapid iterative engineering.',
+      'Clean technical scoping and rapid, structured MVP development aligned with core product logic.',
+    metricLabel: 'PRIMARY DOMAIN // MULTI-TENANT SAAS FOUNDATIONS',
   },
 ];
 
-const processStages = [
+const solutions = [
+  ['SOL.01', 'Workflow Digitization', 'Move away from paper logs and scattered spreadsheets.'],
+  ['SOL.02', 'Business Process Automation', 'Reduce repetitive manual data entry and handoffs.'],
+  ['SOL.03', 'Data Management & Reporting', 'Clearer visibility into orders, stock, and operations.'],
+  ['SOL.04', 'Inventory & Operational Management', 'Track movement and status without guesswork.'],
+  ['SOL.05', 'Business System Integration', 'Make existing tools work together cleanly.'],
+  ['SOL.06', 'Custom Business Applications', 'Purpose-built tools when generic software falls short.'],
+];
+
+const stages = [
   {
     num: '01',
     name: 'Understand',
@@ -128,25 +158,25 @@ const processStages = [
   {
     num: '02',
     name: 'Analyze',
-    desc: 'Map current workflows, spreadsheets, and operational bottlenecks end-to-end.',
+    desc: 'Map current workflows, spreadsheets, and operational bottlenecks end to end.',
     deliverable: 'Process & Bottleneck Analysis',
   },
   {
     num: '03',
     name: 'Define',
-    desc: 'Establish crisp problem boundaries, priorities, and practical release scope.',
+    desc: 'Establish clear problem boundaries, priorities, and practical scope.',
     deliverable: 'Functional Scope Document',
   },
   {
     num: '04',
     name: 'Architect',
-    desc: 'Design clean database schemas, system integrations, and technical foundations.',
+    desc: 'Design the database structure, system integrations, and technical foundation.',
     deliverable: 'System Architecture Plan',
   },
   {
     num: '05',
     name: 'Design',
-    desc: 'Craft focused, high-legibility interfaces built for the people operating them daily.',
+    desc: 'Create clean, usable interfaces tailored to the people using the system daily.',
     deliverable: 'UI/UX Wireframes & Prototypes',
   },
   {
@@ -158,151 +188,169 @@ const processStages = [
   {
     num: '07',
     name: 'Validate',
-    desc: 'Verify workflows against real operational scenarios, edge cases, and usability.',
+    desc: 'Test real operational scenarios, edge cases, and practical usability.',
     deliverable: 'QA & Validation Sign-off',
   },
   {
     num: '08',
     name: 'Support',
-    desc: 'Deploy cleanly, onboard your team, and provide structured ongoing support.',
+    desc: 'Deploy cleanly, onboard your team, and support ongoing operation.',
     deliverable: 'Live System & Support Plan',
   },
 ];
 
 export default function HomePage() {
   const pageRef = useRef<HTMLDivElement>(null);
-  const [activeIndustry, setActiveIndustry] = useState(industries[0].id);
-  const [activeStage, setActiveStage] = useState(0);
+  const [heroCoordIdx, setHeroCoordIdx] = useState(0);
+  const [expandedService, setExpandedService] = useState<string>('SVC.01');
+  const [activeIndustry, setActiveIndustry] = useState<string>(industries[0].id);
+  const [activeStageIndex, setActiveStageIndex] = useState<number>(0);
 
   useScrollReveal(pageRef);
 
   const currentIndustry = industries.find((i) => i.id === activeIndustry) ?? industries[0];
-  const currentStage = processStages[activeStage] ?? processStages[0];
-
-  const showcaseProducts = launchLinkProducts.map((p) => ({
-    id: p.id,
-    index: p.index,
-    category: p.category,
-    name: p.name,
-    status: p.status,
-    summary: p.summary,
-    availabilityNote: p.availabilityNote,
-    ctaLabel: p.ctaLabel,
-    ctaTo: p.ctaTo,
-  }));
+  const currentStage = stages[activeStageIndex];
 
   return (
     <div ref={pageRef}>
       <SeoHead
         title="LaunchLink | Business Understanding. Technology Engineering."
-        description="Practical custom software, B2B SaaS, and operational systems engineered for manufacturers, distributors, SMEs, and startups."
+        description="LaunchLink helps manufacturers, distributors, SMEs, and startups understand operational bottlenecks and build custom software, B2B SaaS, and digital systems."
         path="/"
-        schema={{
-          '@context': 'https://schema.org',
-          '@type': 'Organization',
-          name: siteConfig.companyName,
-          url: siteConfig.siteUrl,
-          description: siteConfig.tagline,
-        }}
       />
 
-      {/* 1. Hero — Caustics WebGL Typography + Interactive System Topology Console */}
-      <Section
-        theme="dark"
-        blueprint
-        className="bg-hero-atmosphere border-b border-white/10 pt-14 pb-20 lg:pt-24 lg:pb-28"
+      {/* 1. MONUMENTAL FULL-VIEWPORT HERO (Carbon Obsidian) */}
+      <section
+        data-theme="dark"
+        className="relative overflow-x-clip bg-dark-primary text-[#F2F0EA]"
       >
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" aria-hidden="true" />
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-brand-cyan">
-                BUSINESS UNDERSTANDING. TECHNOLOGY ENGINEERING.
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-film-grain"
+        />
+
+        <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-72px)] max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 pt-6 lg:pt-8">
+          {/* Top Coordinate Baseline */}
+          <div className="flex items-center justify-between border-b border-white/15 pb-4 font-mono text-[11px] uppercase tracking-[0.14em]">
+            <p className="text-[#9A9891]">
+              <span className="text-[#2938E8] font-semibold">00</span> // LAUNCHLINK — SYSTEMS ENGINEERING
+            </p>
+            <p className="hidden sm:block text-[#5E5D58]">
+              BUSINESS UNDERSTANDING · TECHNOLOGY ENGINEERING
+            </p>
+          </div>
+
+          {/* Primary 11-Column WebGL Caustics Headline */}
+          <div className="my-auto py-12 lg:py-16">
+            <WebGLHeroHeading
+              lines={HERO_HEADLINE_LINES}
+              className="max-w-6xl font-display text-[2.45rem] font-bold leading-[1.01] tracking-[-0.04em] text-[#F2F0EA] sm:text-6xl lg:text-[4.75rem] xl:text-[5.5rem]"
+            />
+          </div>
+
+          {/* Bottom Architectural Datum Plinth */}
+          <div className="grid grid-cols-1 border-t border-white/15 lg:grid-cols-12">
+            <div className="py-6 lg:col-span-4 lg:border-r lg:border-white/15 lg:py-8 lg:pr-8">
+              <p className="max-w-[42ch] text-sm leading-relaxed text-[#9A9891]">
+                LaunchLink helps manufacturers, distributors, SMEs, and startups understand operational bottlenecks and build custom software, B2B SaaS, and digital systems that actually fit how they work.
               </p>
             </div>
 
-            <WebGLHeroHeading
-              lines={['Practical Software & Systems Engineered for Real Business Operations.']}
-              className="mt-5 font-display text-4xl font-bold tracking-[-0.03em] text-slate-50 sm:text-5xl lg:text-[60px] lg:leading-[1.06]"
-            />
-
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
-              LaunchLink helps manufacturers, distributors, SMEs, and startups understand operational bottlenecks and build custom software, B2B SaaS, and digital systems that actually fit how they work.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button to="/contact" variant="primary">
-                Start a Conversation <ArrowRight className="h-4 w-4" />
+            <div className="flex flex-wrap xl:flex-nowrap items-center gap-3 border-t border-white/10 py-6 lg:col-span-5 lg:border-t-0 lg:border-r lg:border-white/15 lg:px-8 lg:py-8">
+              <Button to="/contact" variant="inverse" arrow className="whitespace-nowrap">
+                Start a Conversation
               </Button>
-              <Button to="/approach" variant="secondary-dark">
+              <Button to="/approach" variant="secondary-dark" arrow className="whitespace-nowrap">
                 Explore Our Approach
               </Button>
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-6 max-w-xl">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-500">FOCUS</p>
-                <p className="mt-1 text-sm font-medium text-slate-200">Custom Systems</p>
-              </div>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-500">DELIVERY</p>
-                <p className="mt-1 text-sm font-medium text-slate-200">8-Stage Process</p>
-              </div>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-500">STANDARD</p>
-                <p className="mt-1 text-sm font-medium text-slate-200">Zero Fluff Scope</p>
+            <div className="border-t border-white/10 py-6 lg:col-span-3 lg:border-t-0 lg:py-8 lg:pl-8 flex flex-col justify-center">
+              <div className="space-y-2.5">
+                {HERO_COORDINATES.map((coord, idx) => {
+                  const isActive = heroCoordIdx === idx;
+                  return (
+                    <button
+                      key={coord.num}
+                      type="button"
+                      onMouseEnter={() => setHeroCoordIdx(idx)}
+                      onFocus={() => setHeroCoordIdx(idx)}
+                      onClick={() => setHeroCoordIdx(idx)}
+                      className="flex w-full items-center justify-between gap-2 text-left font-mono text-xs transition-colors"
+                    >
+                      <span className="flex items-center gap-2.5 whitespace-nowrap">
+                        <span
+                          className={`h-1.5 w-1.5 shrink-0 transition-colors ${
+                            isActive ? 'bg-[#2938E8]' : 'bg-white/20'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span className={isActive ? 'text-[#F2F0EA]' : 'text-[#5E5D58]'}>
+                          {coord.num} / {coord.label}
+                        </span>
+                      </span>
+                      <span
+                        className={`text-[11px] whitespace-nowrap ${
+                          isActive ? 'text-[#9A9891]' : 'text-[#5E5D58]'
+                        }`}
+                      >
+                        {coord.detail}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <HeroTopologyPanel />
           </div>
         </div>
-      </Section>
+      </section>
 
-      {/* 2. Business Problems — Asymmetric Sticky Framing + Hairline Diagnostic Ledger */}
+      {/* 2. THE OPERATIONAL REALITY — Full-Bleed Swiss Ledger Table (Warm Paper) */}
       <Section theme="light">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5 lg:sticky lg:top-28" data-reveal>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-brand-primary">
-              01 // THE OPERATIONAL REALITY
+          <div className="lg:col-span-4 lg:sticky lg:top-28" data-reveal>
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#575652]">
+              <span className="text-[#2938E8]">01</span> // THE OPERATIONAL REALITY
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.025em] text-slate-900 sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-[#111110] sm:text-4xl lg:leading-[1.08]">
               Why Growing Businesses Hit a Wall
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
+            <div data-rule-draw className="my-6 h-px w-full bg-black/15" />
+            <p className="text-sm leading-relaxed text-[#575652] md:text-base">
               Growth exposes hidden friction: teams spend more energy reconciling disconnected tools than moving the business forward.
             </p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 font-mono text-xs text-slate-600">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-primary" aria-hidden="true" />
-              4 COMMON SYSTEMIC BOTTLENECKS
-            </div>
+            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]">
+              04 DOCUMENTED SYSTEMIC BOTTLENECKS
+            </p>
           </div>
 
           <div
-            className="lg:col-span-7 divide-y divide-slate-200 border-y border-slate-200"
+            className="lg:col-span-8 divide-y divide-black/15 border-y border-black/15 group/ledger"
             data-reveal-group
           >
             {operationalProblems.map((item) => (
               <div
                 key={item.code}
                 data-reveal-item
-                className="group flex flex-col gap-3 py-6 sm:flex-row sm:items-start sm:gap-8 transition-colors hover:bg-slate-50/70 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-lg"
+                className="group/row relative flex flex-col gap-3 py-7 sm:flex-row sm:items-baseline sm:gap-8 px-3 sm:px-5 transition-all duration-300 lg:group-hover/ledger:opacity-45 hover:!opacity-100 hover:bg-black/[0.025]"
               >
-                <div className="flex items-center gap-3 sm:w-44 shrink-0 pt-0.5">
-                  <span className="font-mono text-xs font-semibold text-brand-primary">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-[2px] origin-top scale-y-0 bg-[#2938E8] transition-transform duration-300 group-hover/row:scale-y-100"
+                />
+                <div className="flex items-baseline gap-5 sm:w-52 shrink-0">
+                  <span className="font-mono text-sm font-semibold tabular-nums text-[#111110] group-hover/row:text-[#2938E8] transition-colors">
                     {item.code}
                   </span>
-                  <span className="rounded border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10px] tracking-wider text-slate-500 group-hover:border-brand-primary/30 group-hover:text-brand-primary transition-colors">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]">
                     {item.tag}
                   </span>
                 </div>
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-slate-900">
+                <div className="transition-transform duration-300 group-hover/row:translate-x-1.5">
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#111110]">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#575652]">{item.desc}</p>
                 </div>
               </div>
             ))}
@@ -310,198 +358,169 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 3. Business Improvement Storytelling — Monumental 3-Stage Architectural Progression */}
-      <Section theme="dark" secondary blueprint>
-        <div className="max-w-4xl" data-reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-cyan">
-            02 // ENGINEERING PHILOSOPHY
+      {/* 3. ENGINEERING PHILOSOPHY — Full-Bleed 3-Column Zero-Gap Monolith Grid (Obsidian) */}
+      <Section theme="dark">
+        <div className="max-w-3xl" data-reveal>
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#9A9891]">
+            <span className="text-[#2938E8]">02</span> // ENGINEERING PHILOSOPHY
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.025em] text-slate-50 sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-[#F2F0EA] sm:text-4xl lg:leading-[1.08]">
             Technology Should Follow Business Logic—Not the Other Way Around.
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3" data-reveal-group>
-          {engineeringPillars.map((s) => (
+        <div
+          className="mt-12 grid grid-cols-1 border-y border-white/15 divide-y divide-white/15 lg:grid-cols-3 lg:divide-y-0 lg:divide-x group/pillars"
+          data-reveal-group
+        >
+          {[
+            {
+              num: '01',
+              eyebrow: 'DIAGNOSE',
+              title: 'Diagnose Operational Reality',
+              desc: 'We map how your business actually moves information, materials, and decisions before proposing software.',
+            },
+            {
+              num: '02',
+              eyebrow: 'ARCHITECT',
+              title: 'Architect Practical Systems',
+              desc: 'We design clean, maintainable databases and workflows tailored to your team’s real capacity.',
+            },
+            {
+              num: '03',
+              eyebrow: 'DELIVER',
+              title: 'Deliver Working Software',
+              desc: 'We build, test, and deploy focused applications that reduce friction and improve visibility.',
+            },
+          ].map((item) => (
             <div
-              key={s.step}
+              key={item.num}
               data-reveal-item
-              className="group relative overflow-hidden rounded-xl border border-white/10 bg-dark-card/85 p-7 transition-all duration-200 hover:border-brand-cyan/40"
+              className="group/pillar relative flex flex-col justify-between p-8 lg:p-10 transition-opacity duration-300 lg:group-hover/pillars:opacity-40 hover:!opacity-100"
             >
-              <div
+              <span
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-brand-cyan/60 via-brand-primary/50 to-transparent opacity-60 group-hover:opacity-100 transition-opacity"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#2938E8] transition-transform duration-300 group-hover/pillar:scale-x-100"
               />
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-medium tracking-wider text-brand-cyan">
-                  {s.step} // {s.label}
+              <div className="flex items-start justify-between">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9891]">
+                  {item.num} // {item.eyebrow}
                 </span>
-                <span className="font-display text-3xl font-bold text-white/[0.08] select-none group-hover:text-brand-cyan/20 transition-colors">
-                  {s.step}
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-5xl font-light leading-none tracking-tighter text-white/15 transition-colors duration-300 group-hover/pillar:text-[#2938E8]"
+                >
+                  {item.num}
                 </span>
               </div>
-              <h3 className="mt-5 font-display text-xl font-semibold text-slate-50">
-                {s.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">{s.desc}</p>
+
+              <div className="mt-14">
+                <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#F2F0EA]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#9A9891]">{item.desc}</p>
+              </div>
             </div>
           ))}
         </div>
       </Section>
 
-      {/* 4. Services Overview — Asymmetric 12-Col Bento Matrix (Zero Orphan Gap) */}
-      <Section theme="light">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4" data-reveal>
-          <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-brand-primary">
-              03 // CAPABILITIES
+      {/* 4. WHAT WE ENGINEER — Interactive Architectural Spec Matrix (Warm Stone Secondary) */}
+      <Section theme="light" secondary>
+        <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#575652]">
+              <span className="text-[#2938E8]">03</span> // CAPABILITIES
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-slate-900 sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[#111110] sm:text-4xl">
               What We Engineer
             </h2>
-            <p className="mt-2 text-slate-600">
+            <p className="mt-3 text-sm text-[#575652] md:text-base">
               Focused engineering and business analysis capabilities built for operational reliability.
             </p>
           </div>
-          <Button to="/services" variant="secondary-light">
-            View All Services →
+          <Button to="/services" variant="secondary-light" arrow>
+            View All Services
           </Button>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-12" data-reveal-group>
-          <Card
-            theme="light"
-            className="md:col-span-7 overflow-hidden bg-slate-50/70"
-          >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-blueprint-light opacity-80"
-            />
-            <div className="relative flex h-full flex-col justify-between" data-reveal-item>
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-brand-primary/20 bg-brand-primary/10 text-brand-primary">
-                    <Cpu className="h-5 w-5" />
+        <div
+          className="mt-12 divide-y divide-black/15 border-y border-black/15"
+          data-reveal-group
+        >
+          {services.map((svc) => {
+            const isOpen = expandedService === svc.code;
+            return (
+              <div
+                key={svc.code}
+                data-reveal-item
+                className={`transition-colors duration-200 ${
+                  isOpen ? 'bg-light-primary' : 'hover:bg-[#E2DFD7]/65'
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setExpandedService(isOpen ? '' : svc.code)}
+                  className="grid w-full grid-cols-1 items-center gap-4 px-4 py-6 text-left lg:grid-cols-12 lg:gap-6"
+                >
+                  <span className="font-mono text-xs font-medium tracking-wider text-[#575652] lg:col-span-2">
+                    <span className={isOpen ? 'text-[#2938E8]' : ''}>{svc.code}</span>
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                    SVC // 01
+                  <span className="font-display text-xl font-semibold tracking-[-0.02em] text-[#111110] lg:col-span-5 md:text-2xl">
+                    {svc.title}
                   </span>
-                </div>
-                <h3 className="mt-5 font-display text-2xl font-semibold text-slate-900">
-                  Custom Software Development
-                </h3>
-                <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-600">
-                  Tailored applications built for your exact operational workflows—replacing fragile spreadsheets and workarounds with dependable systems.
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {['Requirements Spec', 'Clean Schema', 'Web App'].map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] text-slate-600"
-                  >
-                    {tag}
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#575652] lg:col-span-4">
+                    {svc.deliverables.join(' / ')}
                   </span>
-                ))}
-              </div>
-            </div>
-          </Card>
+                  <span className="flex justify-end lg:col-span-1 text-[#111110]">
+                    {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                  </span>
+                </button>
 
-          <Card theme="light" className="md:col-span-5">
-            <div data-reveal-item className="flex h-full flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-brand-primary/20 bg-brand-primary/10 text-brand-primary">
-                    <Workflow className="h-5 w-5" />
-                  </span>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                    SVC // 02
-                  </span>
-                </div>
-                <h3 className="mt-5 font-display text-xl font-semibold text-slate-900">
-                  Business Process Improvement
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                  Mapping and simplifying manual processes before digitizing them—removing duplicate entry and slow handoffs first.
-                </p>
+                {isOpen && (
+                  <div className="grid grid-cols-1 gap-6 border-t border-black/10 px-4 py-6 lg:grid-cols-12">
+                    <div className="hidden lg:block lg:col-span-2" />
+                    <div className="lg:col-span-6">
+                      <p className="text-sm leading-relaxed text-[#111110] md:text-base">
+                        {svc.summary}
+                      </p>
+                    </div>
+                    <div className="lg:col-span-4 lg:border-l lg:border-black/10 lg:pl-6">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#575652]">
+                        ENGINEERING SCOPE
+                      </p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#575652]">
+                        {svc.scope}
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
-            </div>
-          </Card>
-
-          <Card theme="light" className="md:col-span-4">
-            <div data-reveal-item>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-brand-primary/20 bg-brand-primary/10 text-brand-primary">
-                  <Factory className="h-5 w-5" />
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                  SVC // 03
-                </span>
-              </div>
-              <h3 className="mt-5 font-display text-lg font-semibold text-slate-900">
-                Industrial & Operational Solutions
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Practical software for manufacturing, inventory, and floor-to-office visibility.
-              </p>
-            </div>
-          </Card>
-
-          <Card theme="light" className="md:col-span-4">
-            <div data-reveal-item>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-brand-primary/20 bg-brand-primary/10 text-brand-primary">
-                  <Rocket className="h-5 w-5" />
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                  SVC // 04
-                </span>
-              </div>
-              <h3 className="mt-5 font-display text-lg font-semibold text-slate-900">
-                SaaS & Product Development
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Scoping, architecture, and MVP engineering for startups and new digital products.
-              </p>
-            </div>
-          </Card>
-
-          <Card theme="light" className="md:col-span-4">
-            <div data-reveal-item>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-brand-primary/20 bg-brand-primary/10 text-brand-primary">
-                  <Layers className="h-5 w-5" />
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                  SVC // 05
-                </span>
-              </div>
-              <h3 className="mt-5 font-display text-lg font-semibold text-slate-900">
-                System Architecture & Integration
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Connecting disconnected tools into a reliable, unified workflow.
-              </p>
-            </div>
-          </Card>
+            );
+          })}
         </div>
       </Section>
 
-      {/* 5. Industries Overview — Interactive Sector Index + Obsidian Specimen Panel */}
-      <Section theme="light" secondary>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+      {/* 5. SECTOR REALITY — Interactive Hairline Directory + Specimen Sheet (Obsidian) */}
+      <Section theme="dark">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5" data-reveal>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-brand-primary">
-              04 // SECTOR REALITY
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#9A9891]">
+              <span className="text-[#2938E8]">04</span> // SECTOR REALITY
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-slate-900 sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[#F2F0EA] sm:text-4xl">
               Built for Real-World Sectors
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            <p className="mt-3 text-sm leading-relaxed text-[#9A9891]">
               Select a sector to inspect how our systems engineering applies to its everyday workflows.
             </p>
 
-            <div className="mt-6 space-y-1.5" role="tablist" aria-label="Target sectors">
+            <div
+              className="mt-8 divide-y divide-white/15 border-y border-white/15"
+              role="tablist"
+              aria-label="Target sectors"
+            >
               {industries.map((ind) => {
                 const isSelected = activeIndustry === ind.id;
                 return (
@@ -511,27 +530,29 @@ export default function HomePage() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveIndustry(ind.id)}
-                    className={`w-full flex items-center justify-between rounded-xl border px-4 py-3 text-left transition-all min-h-[48px] ${
-                      isSelected
-                        ? 'border-brand-primary bg-white text-slate-900 shadow-sm'
-                        : 'border-transparent bg-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900'
+                    className={`relative flex w-full items-center justify-between px-3 py-4 text-left transition-colors min-h-[52px] ${
+                      isSelected ? 'bg-white/[0.04] text-[#F2F0EA]' : 'text-[#9A9891] hover:text-[#F2F0EA]'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    {isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-y-0 left-0 w-[2px] bg-[#2938E8]"
+                      />
+                    )}
+                    <div className="flex items-center gap-4">
                       <span
                         className={`font-mono text-xs ${
-                          isSelected ? 'text-brand-primary font-semibold' : 'text-slate-400'
+                          isSelected ? 'text-[#2938E8] font-semibold' : 'text-[#5E5D58]'
                         }`}
                       >
                         {ind.code}
                       </span>
-                      <span className="font-display text-sm font-semibold">{ind.label}</span>
+                      <span className="font-display text-base font-medium">{ind.label}</span>
                     </div>
-                    <ChevronRight
-                      className={`h-4 w-4 transition-transform ${
-                        isSelected ? 'text-brand-primary translate-x-0.5' : 'text-slate-400'
-                      }`}
-                    />
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#5E5D58]">
+                      {isSelected ? 'ACTIVE' : 'SPEC'}
+                    </span>
                   </button>
                 );
               })}
@@ -539,44 +560,41 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-7" data-reveal>
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-dark-card p-8 md:p-10 text-slate-50 shadow-[0_24px_60px_-20px_rgba(10,15,28,0.45)]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-blueprint-dark opacity-90"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-cyan/60 to-transparent"
-              />
-              <div className="relative flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-brand-cyan/40 bg-brand-cyan/10 text-brand-cyan">
-                    <currentIndustry.icon className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-brand-cyan">
-                      SECTOR // {currentIndustry.code}
-                    </p>
-                    <h3 className="font-display text-2xl font-semibold text-white">
-                      {currentIndustry.label}
-                    </h3>
-                  </div>
+            <div className="rounded-[2px] border border-white/15 bg-dark-card p-8 md:p-10">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9891]">
+                    SECTOR // {currentIndustry.code}
+                  </p>
+                  <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F2F0EA] md:text-3xl">
+                    {currentIndustry.label}
+                  </h3>
                 </div>
-                <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-slate-300">
+                <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#5E5D58]">
                   {currentIndustry.focus}
                 </span>
               </div>
 
-              <p className="relative mt-6 text-base leading-relaxed text-slate-300">
-                {currentIndustry.summary}
-              </p>
+              <div className="py-8">
+                <p className="text-base leading-relaxed text-[#9A9891] md:text-lg">
+                  {currentIndustry.summary}
+                </p>
+                <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[#5E5D58]">
+                  {currentIndustry.metricLabel}
+                </p>
+              </div>
 
-              <div className="relative mt-8 flex flex-col items-start gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                <span className="font-mono text-xs text-slate-400">
+              <div className="flex flex-col items-start gap-4 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <span className="font-mono text-xs text-[#5E5D58]">
                   Tailored operational scope
                 </span>
-                <Button to="/industries" variant="secondary-dark" className="whitespace-nowrap shrink-0">
-                  Explore Industries →
+                <Button
+                  to="/industries"
+                  variant="inverse"
+                  arrow
+                  className="whitespace-nowrap shrink-0"
+                >
+                  Explore Industries
                 </Button>
               </div>
             </div>
@@ -584,129 +602,134 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 6. Solutions Overview — Hairline-Divided 2-Col Precision Matrix */}
-      <Section theme="dark">
-        <div className="max-w-3xl" data-reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-cyan">
-            05 // SYSTEM SOLUTIONS
+      {/* 6. SYSTEM SOLUTIONS — Zero-Gap 2-Column Swiss Hairline Grid (Warm Paper) */}
+      <Section theme="light">
+        <div className="max-w-2xl" data-reveal>
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#575652]">
+            <span className="text-[#2938E8]">05</span> // SYSTEM SOLUTIONS
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-slate-50 sm:text-4xl">
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[#111110] sm:text-4xl">
             Practical Solutions for Everyday Bottlenecks
           </h2>
         </div>
 
         <div
-          className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10"
+          className="mt-12 grid grid-cols-1 border-t border-l border-black/15 md:grid-cols-2 group/sols"
           data-reveal-group
         >
-          {[
-            ['SOL-01', 'Workflow Digitization', 'Move away from paper logs and scattered spreadsheets.'],
-            ['SOL-02', 'Business Process Automation', 'Reduce repetitive manual data entry and handoffs.'],
-            ['SOL-03', 'Data Management & Reporting', 'Clearer visibility into orders, stock, and operations.'],
-            ['SOL-04', 'Inventory & Operational Management', 'Track movement and status without guesswork.'],
-            ['SOL-05', 'Business System Integration', 'Make existing tools work together cleanly.'],
-            ['SOL-06', 'Custom Business Applications', 'Purpose-built tools when generic software falls short.'],
-          ].map(([idx, title, desc]) => (
+          {solutions.map(([idx, title, desc]) => (
             <div
               key={idx}
               data-reveal-item
-              className="group bg-dark-primary/95 p-7 md:p-8 transition-colors hover:bg-dark-card/90"
+              className="group/cell relative border-r border-b border-black/15 bg-light-primary p-7 md:p-9 transition-all duration-200 hover:bg-light-secondary lg:group-hover/sols:opacity-50 hover:!opacity-100"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-medium text-brand-cyan">{idx}</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-white/15 group-hover:bg-brand-cyan transition-colors" aria-hidden="true" />
+                <span className="font-mono text-xs font-medium tracking-wider text-[#575652] group-hover/cell:text-[#2938E8] transition-colors">
+                  {idx}
+                </span>
+                <span
+                  className="h-1.5 w-1.5 bg-black/15 group-hover/cell:bg-[#2938E8] transition-colors"
+                  aria-hidden="true"
+                />
               </div>
-              <h3 className="mt-4 font-display text-lg font-semibold text-slate-50">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{desc}</p>
+              <h3 className="mt-6 font-display text-xl font-semibold tracking-[-0.02em] text-[#111110]">
+                {title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#575652]">{desc}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      {/* 7. Product Portfolio — Locked WebGLRevealCardGrid Centerpiece */}
-      <Section id="products-showcase" theme="dark" secondary blueprint>
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-cyan">
-              06 // PRODUCT PORTFOLIO
+      {/* 7. PRODUCT PORTFOLIO — Locked WebGLRevealCardGrid (Obsidian Secondary) */}
+      <Section id="products-showcase" theme="dark" secondary>
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-10" data-reveal>
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#9A9891]">
+              <span className="text-[#2938E8]">06</span> // PRODUCT PORTFOLIO
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
-              Products & Directions
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[#F2F0EA] sm:text-4xl">
+              Products &amp; Directions
             </h2>
-            <p className="mt-2 text-slate-300">
+            <p className="mt-3 text-sm text-[#9A9891] md:text-base">
               Alongside client engineering, we are building our own focused software products.
             </p>
           </div>
-          <Button to="/products" variant="secondary-dark">
-            View Product Portfolio →
+          <Button to="/products" variant="secondary-dark" arrow>
+            View Product Portfolio
           </Button>
         </div>
-        <div className="mt-8">
-          <WebGLRevealCardGrid
-            theme="dark"
-            items={showcaseProducts}
-            columnsClassName="grid-cols-1 gap-6 md:grid-cols-2"
-          />
-        </div>
+
+        <WebGLRevealCardGrid theme="dark" items={launchLinkProducts} />
       </Section>
 
-      {/* 8. Our Approach Preview — Interactive 8-Stage Connected Pipeline */}
+      {/* 8. METHODOLOGY — Interactive 8-Stage Hairline Strip (Warm Paper) */}
       <Section theme="light">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end" data-reveal>
+        <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-brand-primary">
-              07 // METHODOLOGY
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#575652]">
+              <span className="text-[#2938E8]">07</span> // METHODOLOGY
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-slate-900 sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[#111110] sm:text-4xl">
               A Disciplined 8-Stage Engineering Process
             </h2>
           </div>
-          <Button to="/approach" variant="secondary-light">
-            See How We Work →
+          <Button to="/approach" variant="secondary-light" arrow>
+            See How We Work
           </Button>
         </div>
 
         <div className="mt-10" data-reveal>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8">
-            {processStages.map((stage, i) => {
-              const isSelected = activeStage === i;
+          <div className="grid grid-cols-2 border-t border-l border-black/15 sm:grid-cols-4 lg:grid-cols-8">
+            {stages.map((stage, idx) => {
+              const isSelected = activeStageIndex === idx;
               return (
                 <button
                   key={stage.num}
                   type="button"
-                  onClick={() => setActiveStage(i)}
-                  onMouseEnter={() => setActiveStage(i)}
-                  className={`group rounded-xl border p-4 text-left transition-all min-h-[76px] ${
+                  onClick={() => setActiveStageIndex(idx)}
+                  className={`relative border-r border-b border-black/15 p-4 text-left transition-colors min-h-[78px] ${
                     isSelected
-                      ? 'border-brand-primary bg-brand-primary text-white shadow-[0_10px_28px_-10px_rgba(79,70,229,0.5)]'
-                      : 'border-slate-200 bg-slate-50/70 text-slate-900 hover:border-slate-300 hover:bg-white'
+                      ? 'bg-[#111110] text-[#F2F0EA]'
+                      : 'bg-light-primary text-[#111110] hover:bg-light-secondary'
                   }`}
                 >
+                  {isSelected && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 h-[2px] bg-[#2938E8]"
+                    />
+                  )}
                   <span
-                    className={`font-mono text-[11px] ${
-                      isSelected ? 'text-indigo-200' : 'text-brand-primary'
+                    className={`font-mono text-xs block ${
+                      isSelected ? 'text-[#9A9891]' : 'text-[#575652]'
                     }`}
                   >
                     {stage.num}
                   </span>
-                  <p className="mt-1.5 font-display text-sm font-semibold">{stage.name}</p>
+                  <span className="mt-1.5 block font-display text-sm font-semibold">
+                    {stage.name}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          <div className="mt-4 flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-6 sm:flex-row sm:items-center">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-brand-primary">
-                STAGE {currentStage.num} // {currentStage.name}
+          <div className="flex flex-col justify-between gap-6 border-x border-b border-black/15 bg-light-secondary p-6 md:flex-row md:items-center md:p-8">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#575652]">
+                <span className="text-[#2938E8]">STAGE {currentStage.num}</span> //{' '}
+                {currentStage.name.toUpperCase()}
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{currentStage.desc}</p>
+              <p className="mt-2 text-base leading-relaxed text-[#111110]">
+                {currentStage.desc}
+              </p>
             </div>
-            <div className="shrink-0 rounded-lg border border-slate-200 bg-white px-4 py-2.5">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+            <div className="shrink-0 border-t border-black/15 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#575652]">
                 KEY DELIVERABLE
               </p>
-              <p className="mt-0.5 text-xs font-semibold text-slate-900">
+              <p className="mt-1 font-display text-sm font-semibold text-[#111110]">
                 {currentStage.deliverable}
               </p>
             </div>
@@ -714,65 +737,94 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 9. Credibility & Transparency — Editorial Manifesto Split */}
+      {/* 9. TRANSPARENCY STANDARD — Editorial Split & Hairline Pillars (Warm Stone Secondary) */}
       <Section theme="light" secondary>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start" data-reveal>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12" data-reveal>
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-brand-primary">
-              08 // TRANSPARENCY STANDARD
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#575652]">
+              <span className="text-[#2938E8]">08</span> // TRANSPARENCY STANDARD
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-slate-900 sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[#111110] sm:text-4xl">
               Honest Engineering. No Inflated Claims.
             </h2>
           </div>
-
           <div className="lg:col-span-7">
-            <p className="text-lg leading-relaxed text-slate-700">
+            <p className="text-base leading-relaxed text-[#575652] md:text-lg">
               LaunchLink is an early-stage technology company. We do not publish fabricated client logos or invented metrics. Instead, we earn trust through clear thinking, structured engineering, and transparent communication from the first conversation.
             </p>
-            <div className="mt-8 grid grid-cols-1 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-3">
-              {[
-                ['Clear Thinking', 'We map operational reality before quoting or writing code.'],
-                ['Structured Scope', 'Defined stages and honest boundaries from day one.'],
-                ['Direct Accountability', 'Real engineering dialogue with zero hype.'],
-              ].map(([title, desc]) => (
-                <div key={title}>
-                  <p className="font-display text-sm font-semibold text-slate-900">{title}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{desc}</p>
-                </div>
-              ))}
+            <div className="mt-10 grid grid-cols-1 border-t border-black/15 pt-8 sm:grid-cols-3 gap-6">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]">
+                  01 / CLARITY
+                </p>
+                <p className="mt-2 font-display text-base font-semibold text-[#111110]">
+                  Clear Thinking
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#575652]">
+                  We map operational reality before quoting or writing code.
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]">
+                  02 / BOUNDARIES
+                </p>
+                <p className="mt-2 font-display text-base font-semibold text-[#111110]">
+                  Structured Scope
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#575652]">
+                  Defined stages and honest boundaries from day one.
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]">
+                  03 / OWNERSHIP
+                </p>
+                <p className="mt-2 font-display text-base font-semibold text-[#111110]">
+                  Direct Accountability
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#575652]">
+                  Real engineering dialogue with zero hype.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </Section>
 
-      {/* 10. Final CTA — Atmospheric Obsidian Finale */}
-      <Section theme="dark" blueprint className="bg-cta-atmosphere">
+      {/* 10. INITIATE ENGAGEMENT — Monumental Closing Typographic Frame (Obsidian) */}
+      <Section theme="dark">
         <div
           data-reveal
-          className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-dark-card/75 px-6 py-12 text-center shadow-[0_24px_80px_-24px_rgba(79,70,229,0.35)] backdrop-blur-md sm:px-12 sm:py-16"
+          className="border-y border-white/15 py-12 md:py-16 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-cyan/60 to-transparent"
-          />
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-brand-cyan">
-            09 // START A CONVERSATION
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-            Have an Operational Challenge Worth Solving Properly?
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
-            Whether you are an established business looking to streamline operations or a founder scoping a new product, let&apos;s start with a practical conversation.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button to="/contact" variant="primary">
-              Start a Conversation <ArrowRight className="h-4 w-4" />
+          <div className="lg:col-span-8">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9891]">
+              <span className="text-[#2938E8]">09</span> // START A CONVERSATION
+            </p>
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.035em] text-[#F2F0EA] sm:text-5xl lg:leading-[1.06]">
+              Have an Operational Challenge Worth Solving Properly?
+            </h2>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#9A9891]">
+              Whether you are an established business looking to streamline operations or a founder scoping a new product, let&apos;s start with a practical conversation.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+            <Button to="/contact" variant="inverse" arrow>
+              Start a Conversation
             </Button>
-            <Button to="/services" variant="secondary-dark">
+            <Button to="/services" variant="secondary-dark" arrow>
               Explore Services
             </Button>
           </div>
+        </div>
+
+        {/* Clean static baseline link row for assistive clarity */}
+        <div className="mt-6 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-[#5E5D58]">
+          <span>DIRECT ENGINEERING INTAKE</span>
+          <Link to="/contact" className="text-[#9A9891] hover:text-[#F2F0EA] transition-colors">
+            OPEN BRIEF →
+          </Link>
         </div>
       </Section>
     </div>

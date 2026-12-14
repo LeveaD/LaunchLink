@@ -10,12 +10,12 @@ interface CardProps {
 export function Card({ theme = 'dark', className = '', children }: CardProps) {
   const styles =
     theme === 'dark'
-      ? 'bg-dark-card/90 border border-white/10 hover:border-brand-primary/50 hover:bg-dark-card text-slate-50 shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset]'
-      : 'bg-white border border-slate-200/90 hover:border-slate-300 hover:shadow-[0_12px_30px_-12px_rgba(15,23,42,0.1)] text-slate-900';
+      ? 'bg-dark-card border border-white/15 hover:border-white/30 text-[#F2F0EA]'
+      : 'bg-light-primary border border-black/15 hover:border-[#111110] text-[#111110]';
 
   return (
     <div
-      className={`group relative rounded-xl p-6 md:p-8 transition-all duration-200 ${styles} ${className}`}
+      className={`group relative rounded-[2px] p-6 md:p-8 transition-colors duration-200 ${styles} ${className}`}
     >
       {children}
     </div>

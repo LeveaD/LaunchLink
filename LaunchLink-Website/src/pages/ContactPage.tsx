@@ -86,18 +86,18 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7" data-reveal>
             {success ? (
-              <Card theme="light" className="border-emerald-300 bg-emerald-50">
-                <h2 className="font-display text-2xl font-semibold text-emerald-900">Enquiry Received</h2>
-                <p className="mt-3 text-emerald-800">{success}</p>
+              <Card theme="light" className="border-emerald-700/30 bg-emerald-950/[0.04]">
+                <h2 className="font-display text-2xl font-semibold text-emerald-950">Enquiry Received</h2>
+                <p className="mt-3 text-emerald-900">{success}</p>
               </Card>
             ) : (
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-[0_12px_36px_-16px_rgba(15,23,42,0.08)]"
+                className="space-y-5 rounded-[2px] border border-black/15 bg-light-primary p-6 md:p-8"
               >
                 <div>
-                  <label className="block text-sm font-medium text-slate-900 mb-2">
+                  <label className="block text-sm font-medium text-[#111110] mb-2">
                     What would you like to discuss?
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -111,10 +111,10 @@ export default function ContactPage() {
                         key={val}
                         type="button"
                         onClick={() => setEnquiryPath(val as EnquiryPath)}
-                        className={`rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium min-h-[44px] transition-colors ${
+                        className={`rounded-[2px] border px-3.5 py-2.5 text-left text-sm font-medium min-h-[44px] transition-colors ${
                           enquiryPath === val
-                            ? 'border-brand-primary bg-brand-primary/10 text-brand-primary'
-                            : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                            ? 'border-[#111110] bg-[#111110] text-[#F2F0EA]'
+                            : 'border-black/15 bg-light-secondary/60 text-[#575652] hover:border-black/35 hover:text-[#111110]'
                         }`}
                       >
                         {label}
@@ -134,7 +134,7 @@ export default function ContactPage() {
                 />
 
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-slate-900">
+                  <label htmlFor="name" className="block text-sm font-medium text-[#111110]">
                     Name *
                   </label>
                   <input
@@ -144,12 +144,12 @@ export default function ContactPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your full name"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm min-h-[48px] focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+                    className="mt-1.5 w-full rounded-[2px] border border-black/20 bg-light-secondary/50 px-4 py-3 text-sm text-[#111110] min-h-[48px] focus:border-[#2938E8] focus:bg-light-primary focus:outline-none focus:ring-1 focus:ring-[#2938E8]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-slate-900">
+                  <label htmlFor="email" className="block text-sm font-medium text-[#111110]">
                     Business Email *
                   </label>
                   <input
@@ -159,12 +159,12 @@ export default function ContactPage() {
                     value={businessEmail}
                     onChange={(e) => setBusinessEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm min-h-[48px] focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+                    className="mt-1.5 w-full rounded-[2px] border border-black/20 bg-light-secondary/50 px-4 py-3 text-sm text-[#111110] min-h-[48px] focus:border-[#2938E8] focus:bg-light-primary focus:outline-none focus:ring-1 focus:ring-[#2938E8]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="description" className="block text-sm font-medium text-slate-900">
+                  <label htmlFor="description" className="block text-sm font-medium text-[#111110]">
                     Short Description of Your Enquiry *
                   </label>
                   <textarea
@@ -174,13 +174,13 @@ export default function ContactPage() {
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Briefly describe what you're looking to solve or build..."
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+                    className="mt-1.5 w-full rounded-[2px] border border-black/20 bg-light-secondary/50 px-4 py-3 text-sm text-[#111110] focus:border-[#2938E8] focus:bg-light-primary focus:outline-none focus:ring-1 focus:ring-[#2938E8]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="businessName" className="block text-sm font-medium text-slate-900">
+                    <label htmlFor="businessName" className="block text-sm font-medium text-[#111110]">
                       Business Name (Optional)
                     </label>
                     <input
@@ -189,18 +189,18 @@ export default function ContactPage() {
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="Your company or startup"
-                      className="mt-1.5 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm min-h-[48px] focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+                      className="mt-1.5 w-full rounded-[2px] border border-black/20 bg-light-secondary/50 px-4 py-3 text-sm text-[#111110] min-h-[48px] focus:border-[#2938E8] focus:bg-light-primary focus:outline-none focus:ring-1 focus:ring-[#2938E8]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="businessType" className="block text-sm font-medium text-slate-900">
+                    <label htmlFor="businessType" className="block text-sm font-medium text-[#111110]">
                       Business Type (Optional)
                     </label>
                     <select
                       id="businessType"
                       value={businessType}
                       onChange={(e) => setBusinessType(e.target.value)}
-                      className="mt-1.5 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm min-h-[48px] focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+                      className="mt-1.5 w-full rounded-[2px] border border-black/20 bg-light-secondary/50 px-4 py-3 text-sm text-[#111110] min-h-[48px] focus:border-[#2938E8] focus:bg-light-primary focus:outline-none focus:ring-1 focus:ring-[#2938E8]"
                     >
                       <option value="">Select...</option>
                       <option value="Manufacturing">Manufacturing</option>
@@ -214,14 +214,14 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="assistanceType" className="block text-sm font-medium text-slate-900">
+                  <label htmlFor="assistanceType" className="block text-sm font-medium text-[#111110]">
                     Type of Assistance (Optional)
                   </label>
                   <select
                     id="assistanceType"
                     value={assistanceType}
                     onChange={(e) => setAssistanceType(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm min-h-[48px] focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+                    className="mt-1.5 w-full rounded-[2px] border border-black/20 bg-light-secondary/50 px-4 py-3 text-sm text-[#111110] min-h-[48px] focus:border-[#2938E8] focus:bg-light-primary focus:outline-none focus:ring-1 focus:ring-[#2938E8]"
                   >
                     <option value="">Select...</option>
                     <option value="Business Process Analysis">Business Process Analysis</option>
@@ -234,16 +234,16 @@ export default function ContactPage() {
                 </div>
 
                 {error && (
-                  <p role="alert" className="rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700">
+                  <p role="alert" className="rounded-[2px] bg-red-50 border border-red-300 p-3 text-sm text-red-800">
                     {error}
                   </p>
                 )}
 
-                <Button type="submit" disabled={submitting} className="w-full sm:w-auto">
+                <Button type="submit" disabled={submitting} variant="primary" arrow className="w-full sm:w-auto">
                   {submitting ? 'Sending your enquiry...' : 'Send Enquiry'}
                 </Button>
 
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#575652]">
                   Your details are used solely to respond to your enquiry. Submitting this form does not create any obligation or project agreement.
                 </p>
               </form>
@@ -251,49 +251,43 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-5" data-reveal>
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-dark-card p-7 md:p-8 text-slate-100 shadow-[0_24px_60px_-20px_rgba(10,15,28,0.4)]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-blueprint-dark opacity-80"
-              />
-              <div className="relative">
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-brand-cyan">
-                  INTAKE DOSSIER // DIRECT
-                </p>
-                <h2 className="mt-2 font-display text-xl font-semibold text-white">Direct Contact</h2>
-                <dl className="mt-6 space-y-5 text-sm border-t border-white/10 pt-5">
-                  {siteConfig.contact.email && (
-                    <div>
-                      <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">EMAIL</dt>
-                      <dd className="mt-1 text-slate-100">
-                        <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-brand-cyan transition-colors">
-                          {siteConfig.contact.email}
-                        </a>
-                      </dd>
-                    </div>
-                  )}
-                  {siteConfig.contact.whatsapp && (
-                    <div>
-                      <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">WHATSAPP</dt>
-                      <dd className="mt-1 text-slate-100">{siteConfig.contact.whatsapp}</dd>
-                    </div>
-                  )}
-                  {siteConfig.contact.phone && (
-                    <div>
-                      <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">PHONE</dt>
-                      <dd className="mt-1 text-slate-100">{siteConfig.contact.phone}</dd>
-                    </div>
-                  )}
+            <div className="rounded-[2px] border border-white/15 bg-dark-card p-7 md:p-8 text-[#F2F0EA]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A9891]">
+                INTAKE DOSSIER // DIRECT
+              </p>
+              <h2 className="mt-2 font-display text-xl font-semibold text-[#F2F0EA]">Direct Contact</h2>
+              <dl className="mt-6 space-y-5 text-sm border-t border-white/15 pt-5">
+                {siteConfig.contact.email && (
                   <div>
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">LOCATION</dt>
-                    <dd className="mt-1 text-slate-100">
-                      {siteConfig.contact.address
-                        ? `${siteConfig.contact.address}, ${siteConfig.contact.location}`
-                        : siteConfig.contact.location}
+                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#5E5D58]">EMAIL</dt>
+                    <dd className="mt-1 text-[#F2F0EA]">
+                      <a href={`mailto:${siteConfig.contact.email}`} className="hover:underline">
+                        {siteConfig.contact.email}
+                      </a>
                     </dd>
                   </div>
-                </dl>
-              </div>
+                )}
+                {siteConfig.contact.whatsapp && (
+                  <div>
+                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#5E5D58]">WHATSAPP</dt>
+                    <dd className="mt-1 text-[#F2F0EA]">{siteConfig.contact.whatsapp}</dd>
+                  </div>
+                )}
+                {siteConfig.contact.phone && (
+                  <div>
+                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#5E5D58]">PHONE</dt>
+                    <dd className="mt-1 text-[#F2F0EA]">{siteConfig.contact.phone}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-[#5E5D58]">LOCATION</dt>
+                  <dd className="mt-1 text-[#F2F0EA]">
+                    {siteConfig.contact.address
+                      ? `${siteConfig.contact.address}, ${siteConfig.contact.location}`
+                      : siteConfig.contact.location}
+                  </dd>
+                </div>
+              </dl>
             </div>
           </div>
         </div>

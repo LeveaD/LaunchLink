@@ -63,41 +63,35 @@ export default function IndustriesPage() {
       />
 
       <Section theme="light">
-        <div className="space-y-6" data-reveal-group>
+        <div className="space-y-8" data-reveal-group>
           {sectors.map((sec, idx) => (
             <div
               key={sec.name}
               data-reveal-item
-              className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:border-slate-300 hover:shadow-[0_14px_34px_-14px_rgba(15,23,42,0.12)]"
+              className="rounded-[2px] border border-black/15 bg-light-primary"
             >
-              <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 md:px-8">
-                <h2 className="font-display text-xl font-semibold text-slate-900 sm:text-2xl">
+              <div className="flex items-center justify-between border-b border-black/15 px-6 py-4 md:px-8">
+                <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#111110] sm:text-2xl">
                   {sec.name}
                 </h2>
-                <span className="font-mono text-xs text-brand-primary">
+                <span className="font-mono text-xs text-[#2938E8]">
                   SEC // 0{idx + 1}
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2">
-                <div className="p-6 md:p-8 border-b md:border-b-0 md:border-r border-slate-200">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <div className="p-6 md:p-8 border-b md:border-b-0 md:border-r border-black/15">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#575652]">
                     Operational Challenges
                   </p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{sec.challenges}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#575652]">{sec.challenges}</p>
                 </div>
-                <div className="relative overflow-hidden bg-dark-card p-6 md:p-8 text-slate-100">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-blueprint-dark opacity-70"
-                  />
-                  <div className="relative">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-brand-cyan">
-                      Technology Opportunities
-                    </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                      {sec.opportunities}
-                    </p>
-                  </div>
+                <div className="bg-dark-card p-6 md:p-8 text-[#F2F0EA]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#9A9891]">
+                    Technology Opportunities
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#F2F0EA]">
+                    {sec.opportunities}
+                  </p>
                 </div>
               </div>
             </div>
@@ -105,7 +99,9 @@ export default function IndustriesPage() {
         </div>
 
         <div className="mt-10" data-reveal>
-          <Button to="/contact">Discuss Your Industry Challenge →</Button>
+          <Button to="/contact" variant="primary" arrow>
+            Discuss Your Sector Context
+          </Button>
         </div>
       </Section>
     </div>

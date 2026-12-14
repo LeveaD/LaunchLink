@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { ThemePolarity } from '../../types';
 
 const primaryLinks = [
   { label: 'Services', to: '/services' },
@@ -17,10 +18,27 @@ const companyLinks = [
   { label: 'Insights', to: '/insights', desc: 'Upcoming operational perspectives' },
 ];
 
+export function BrandMark({ className = 'h-6 w-6' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M3 9V3H9" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M15 3H21V9" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M21 15V21H15" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M9 21H3V15" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="9.5" y="9.5" width="5" height="5" fill="#2938E8" />
+    </svg>
+  );
+}
+
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [companyOpen, setCompanyOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [headerTheme, setHeaderTheme] = useState<ThemePolarity>('dark');
   const location = useLocation();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -32,11 +50,29 @@ export function Header() {
   }, [location.pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const syncPolarity = () => {
+      const sections = document.querySelectorAll<HTMLElement>('[data-theme]');
+      const probeY = 38;
+      let nextTheme: ThemePolarity = 'dark';
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          nextTheme = sec.dataset.theme === 'light' ? 'light' : 'dark';
+          break;
+        }
+      }
+      setHeaderTheme((prev) => (prev === nextTheme ? prev : nextTheme));
+    };
+
+    const rafId = requestAnimationFrame(syncPolarity);
+    window.addEventListener('scroll', syncPolarity, { passive: true });
+    window.addEventListener('resize', syncPolarity, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', syncPolarity);
+      window.removeEventListener('resize', syncPolarity);
+    };
+  }, [location.pathname]);
 
   useEffect(() => {
     function handlePointerDown(e: MouseEvent) {
@@ -62,7 +98,7 @@ export function Header() {
 
       if (e.key === 'Tab' && mobileOpen && drawerRef.current) {
         const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled])'
+          'a[href], button:not([disabled])',
         );
         if (focusable.length === 0) return;
         const first = focusable[0];
@@ -88,47 +124,52 @@ export function Header() {
     }
   }, [mobileOpen]);
 
+  const isLight = headerTheme === 'light' && !mobileOpen;
+
   return (
     <>
       <header
-        className={`sticky top-0 z-50 h-16 lg:h-[76px] transition-all duration-300 backdrop-blur-xl ${
-          scrolled
-            ? 'bg-dark-primary/90 border-b border-white/10 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.6)]'
-            : 'bg-dark-primary/75 border-b border-white/[0.06]'
+        className={`sticky top-0 z-50 h-16 lg:h-[72px] border-b backdrop-blur-md transition-colors duration-200 ${
+          isLight
+            ? 'bg-[#F4F3EF]/[0.94] text-[#111110] border-black/15'
+            : 'bg-[#0A0A09]/[0.94] text-[#F2F0EA] border-white/15'
         }`}
       >
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link
-          to="/"
-          className="group flex items-center gap-3 font-display text-xl font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded"
-        >
-          <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-dark-card border border-white/15 transition-colors group-hover:border-brand-cyan/50">
-            <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan shadow-[0_0_10px_rgba(6,182,212,0.75)]" />
-          </span>
-          <span className="flex items-baseline gap-2">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link
+            to="/"
+            className="group flex items-center gap-3 font-display text-lg font-bold tracking-[-0.03em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2938E8] rounded-[2px]"
+          >
+            <BrandMark className="h-5 w-5 transition-transform duration-300 group-hover:rotate-90" />
             <span>LaunchLink</span>
-            <span className="hidden xl:inline font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate-500">
-              SYS.ENG
-            </span>
-          </span>
-        </Link>
+          </Link>
 
-        {/* Desktop Navigation */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
-          <div className="flex items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.02] px-2 py-1">
+          {/* Desktop Navigation — Direct Hairline Plane */}
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
             {primaryLinks.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-150 ${
+                  `relative py-1 text-[13px] font-medium tracking-[0.01em] transition-colors duration-150 ${
                     isActive
-                      ? 'bg-white/10 text-white shadow-[0_1px_0_0_rgba(255,255,255,0.12)_inset]'
-                      : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                      ? isLight
+                        ? 'text-[#111110]'
+                        : 'text-[#F2F0EA]'
+                      : isLight
+                        ? 'text-[#575652] hover:text-[#111110]'
+                        : 'text-[#9A9891] hover:text-[#F2F0EA]'
                   }`
                 }
               >
-                {item.label}
+                {({ isActive }) => (
+                  <span className="inline-flex items-center gap-1.5">
+                    {isActive && (
+                      <span className="h-1.5 w-1.5 bg-[#2938E8]" aria-hidden="true" />
+                    )}
+                    <span>{item.label}</span>
+                  </span>
+                )}
               </NavLink>
             ))}
 
@@ -138,10 +179,14 @@ export function Header() {
                 onClick={() => setCompanyOpen((v) => !v)}
                 aria-expanded={companyOpen}
                 aria-haspopup="menu"
-                className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
+                className={`inline-flex items-center gap-1 py-1 text-[13px] font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2938E8] ${
                   companyOpen
-                    ? 'bg-white/10 text-white'
-                    : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                    ? isLight
+                      ? 'text-[#111110]'
+                      : 'text-[#F2F0EA]'
+                    : isLight
+                      ? 'text-[#575652] hover:text-[#111110]'
+                      : 'text-[#9A9891] hover:text-[#F2F0EA]'
                 }`}
               >
                 Company
@@ -154,7 +199,11 @@ export function Header() {
               {companyOpen && (
                 <div
                   role="menu"
-                  className="absolute right-0 mt-3 w-64 rounded-xl border border-white/15 bg-dark-card/95 p-2 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+                  className={`absolute right-0 mt-4 w-64 rounded-[2px] border p-1.5 shadow-lg ${
+                    isLight
+                      ? 'border-black/15 bg-light-primary text-[#111110]'
+                      : 'border-white/15 bg-dark-card text-[#F2F0EA]'
+                  }`}
                 >
                   {companyLinks.map((item) => (
                     <NavLink
@@ -162,46 +211,64 @@ export function Header() {
                       to={item.to}
                       role="menuitem"
                       className={({ isActive }) =>
-                        `group/item flex items-start justify-between rounded-lg px-3 py-2.5 transition-colors ${
+                        `group/item flex items-start justify-between rounded-[2px] px-3 py-2.5 transition-colors ${
                           isActive
-                            ? 'bg-brand-primary/20 text-white'
-                            : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                            ? isLight
+                              ? 'bg-black/[0.06] text-[#111110]'
+                              : 'bg-white/[0.08] text-[#F2F0EA]'
+                            : isLight
+                              ? 'text-[#575652] hover:bg-black/[0.04] hover:text-[#111110]'
+                              : 'text-[#9A9891] hover:bg-white/[0.05] hover:text-[#F2F0EA]'
                         }`
                       }
                     >
                       <div>
-                        <p className="text-sm font-medium leading-none">{item.label}</p>
-                        <p className="mt-1 text-xs text-slate-400">{item.desc}</p>
+                        <p className="text-[13px] font-medium leading-none">{item.label}</p>
+                        <p
+                          className={`mt-1.5 text-xs ${
+                            isLight ? 'text-[#575652]' : 'text-[#5E5D58]'
+                          }`}
+                        >
+                          {item.desc}
+                        </p>
                       </div>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-slate-500 transition-colors group-hover/item:text-brand-cyan" />
+                      <ArrowUpRight className="h-3.5 w-3.5 opacity-45 transition-opacity group-hover/item:opacity-100 group-hover/item:text-[#2938E8]" />
                     </NavLink>
                   ))}
                 </div>
               )}
             </div>
-          </div>
 
-          <Button to="/contact" className="px-4 py-2 text-sm">
-            Start a Conversation
-          </Button>
-        </nav>
+            <Button
+              to="/contact"
+              variant={isLight ? 'primary' : 'inverse'}
+              arrow
+              className="px-4 py-2 text-[13px]"
+            >
+              Start a Conversation
+            </Button>
+          </nav>
 
-        {/* Mobile Menu Trigger */}
-        <button
-          ref={menuButtonRef}
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation-drawer"
-          className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-    </header>
+          {/* Mobile Menu Trigger */}
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation-drawer"
+            className={`lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-[2px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2938E8] ${
+              isLight
+                ? 'border-black/15 text-[#111110] hover:bg-black/5'
+                : 'border-white/15 text-[#F2F0EA] hover:bg-white/5'
+            }`}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </header>
 
-      {/* Mobile Drawer rendered outside header backdrop-blur containing block */}
+      {/* Mobile Drawer outside backdrop-blur header */}
       {mobileOpen && (
         <div
           id="mobile-navigation-drawer"
@@ -209,28 +276,26 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-dark-primary border-t border-white/10 p-6 overflow-y-auto flex flex-col justify-between shadow-2xl"
+          className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-dark-primary border-t border-white/15 p-6 overflow-y-auto flex flex-col justify-between"
         >
-          <nav aria-label="Mobile" className="flex flex-col gap-1.5">
+          <nav aria-label="Mobile" className="divide-y divide-white/10 border-y border-white/10">
             {[...primaryLinks, ...companyLinks].map((item, idx) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `rounded-xl px-4 py-3 text-base font-medium min-h-[44px] flex items-center justify-between border transition-colors ${
-                    isActive
-                      ? 'bg-brand-primary/20 border-brand-primary/40 text-white'
-                      : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
+                  `py-4 text-base font-medium min-h-[48px] flex items-center justify-between transition-colors ${
+                    isActive ? 'text-[#F2F0EA]' : 'text-[#9A9891] hover:text-[#F2F0EA]'
                   }`
                 }
               >
                 <span>{item.label}</span>
-                <span className="font-mono text-xs text-slate-500">0{idx + 1}</span>
+                <span className="font-mono text-xs text-[#5E5D58]">0{idx + 1}</span>
               </NavLink>
             ))}
           </nav>
-          <div className="pt-6 border-t border-white/10">
-            <Button to="/contact" className="w-full">
+          <div className="pt-6">
+            <Button to="/contact" variant="inverse" arrow className="w-full">
               Start a Conversation
             </Button>
           </div>

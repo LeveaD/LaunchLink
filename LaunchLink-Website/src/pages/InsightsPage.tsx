@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { Section } from '../components/ui/Section';
-import { Card } from '../components/ui/Card';
 import { PageHero } from '../components/ui/PageHero';
 import { SeoHead } from '../components/seo/SeoHead';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -35,43 +34,46 @@ export default function InsightsPage() {
       <Section theme="light">
         <div className="flex flex-wrap items-end justify-between gap-4" data-reveal>
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-brand-primary">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#575652]">
               EDITORIAL QUEUE
             </p>
-            <h2 className="mt-1.5 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-[#111110] sm:text-3xl">
               Upcoming Editorial Topics
             </h2>
           </div>
-          <p className="font-mono text-xs text-slate-500">
+          <p className="font-mono text-xs text-[#575652]">
             Planned article topics—not yet published.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6" data-reveal-group>
+        <div
+          className="mt-8 grid grid-cols-1 border-t border-l border-black/15 md:grid-cols-2 lg:grid-cols-6"
+          data-reveal-group
+        >
           {plannedTopics.map(([cat, title], idx) => (
-            <Card
+            <div
               key={title}
-              theme="light"
-              className={`flex flex-col justify-between ${
+              data-reveal-item
+              className={`flex flex-col justify-between border-r border-b border-black/15 bg-light-primary p-6 md:p-8 transition-colors hover:bg-light-secondary ${
                 idx < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
               }`}
             >
-              <div data-reveal-item>
+              <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-medium text-brand-primary uppercase tracking-wider">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#2938E8]">
                     {cat}
                   </span>
-                  <span className="font-mono text-[11px] text-slate-400">0{idx + 1}</span>
+                  <span className="font-mono text-[11px] text-[#575652]">0{idx + 1}</span>
                 </div>
-                <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-slate-900">
+                <h3 className="mt-4 font-display text-lg font-semibold leading-snug tracking-[-0.015em] text-[#111110]">
                   {title}
                 </h3>
               </div>
-              <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-3">
-                <span className="font-mono text-xs text-slate-500">Status: Planned</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-slate-300" aria-hidden="true" />
+              <div className="mt-8 flex items-center justify-between border-t border-black/10 pt-3">
+                <span className="font-mono text-xs text-[#575652]">Status: Planned</span>
+                <span className="h-1.5 w-1.5 bg-black/25" aria-hidden="true" />
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       </Section>
