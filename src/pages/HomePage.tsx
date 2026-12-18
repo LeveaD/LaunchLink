@@ -5,6 +5,7 @@ import { Section } from '../components/ui/Section';
 import { Button } from '../components/ui/Button';
 import { SeoHead } from '../components/seo/SeoHead';
 import { WebGLHeroHeading } from '../components/webgl/WebGLHeroHeading';
+import { WebGLHeroAsciiBackdrop } from '../components/webgl/WebGLHeroAsciiBackdrop';
 import { WebGLRevealCardGrid } from '../components/webgl/WebGLRevealCardGrid';
 import { launchLinkProducts } from '../config/productsData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -432,9 +433,9 @@ export default function HomePage() {
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-film-grain" />
 
-        <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-72px)] max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 pt-6 lg:pt-8">
+        <div className="mx-auto flex min-h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-72px)] max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 pt-6 lg:pt-8">
           {/* Top Coordinate Baseline */}
-          <div>
+          <div className="relative z-10">
             <div className="flex items-center justify-between pb-4 font-mono text-[11px] uppercase tracking-[0.14em]">
               <p className="text-[#9A9891]">
                 <span className="text-[#2938E8] font-semibold">00</span> //{' '}
@@ -448,15 +449,24 @@ export default function HomePage() {
           </div>
 
           {/* Primary 11-Column WebGL Caustics Headline */}
-          <div className="my-auto py-12 lg:py-16">
+          <div className="relative z-10 my-auto py-12 lg:py-16">
             <WebGLHeroHeading
               lines={HERO_HEADLINE_LINES}
               className="max-w-6xl font-display text-[2.45rem] font-bold leading-[1.01] tracking-[-0.04em] text-[#F2F0EA] sm:text-6xl lg:text-[4.75rem] xl:text-[5.5rem]"
             />
           </div>
 
+          {/* Live Passive-Tracked GPU 3D ASCII Sculpture: in-flow on <lg, full-bleed right-anchored on lg+ */}
+          <div className="pointer-events-none flex justify-center pb-6 lg:pb-0 lg:block lg:absolute lg:z-[5] lg:right-2 xl:right-3 lg:top-20">
+            <WebGLHeroAsciiBackdrop
+              geometry="launchlink"
+              trackingSurfaceRef={heroSectionRef}
+              className="h-[260px] w-[260px] sm:h-[320px] sm:w-[320px] lg:h-[340px] lg:w-[340px] xl:h-[390px] xl:w-[390px] text-[#F2F0EA]"
+            />
+          </div>
+
           {/* Bottom Architectural Datum Plinth */}
-          <div>
+          <div className="relative z-10">
             <div ref={heroBottomRuleRef} className="h-px w-full bg-white/15" />
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="py-6 lg:col-span-4 lg:border-r lg:border-white/15 lg:py-8 lg:pr-8">

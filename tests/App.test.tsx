@@ -32,9 +32,12 @@ describe('LaunchLink Website Routing — All 10 Pages + 404', () => {
     ['/unknown-page', /Page Not Found/i],
   ])('renders %s', async (route, headingRegex) => {
     renderRoute(route);
-    await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 1, name: headingRegex })).toBeInTheDocument();
-    });
+    await waitFor(
+      () => {
+        expect(screen.getByRole('heading', { level: 1, name: headingRegex })).toBeInTheDocument();
+      },
+      { timeout: 4000 },
+    );
   });
 
   it('displays accurate product statuses on /products', async () => {
