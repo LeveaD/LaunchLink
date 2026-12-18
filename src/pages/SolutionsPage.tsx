@@ -6,13 +6,13 @@ import { SeoHead } from '../components/seo/SeoHead';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const solutions = [
-  ['Workflow Digitization', 'Turning paper forms, verbal handoffs, and scattered spreadsheets into structured digital workflows.'],
-  ['Business Process Automation', 'Automating routine notifications, calculations, and data transfers between tools.'],
-  ['Data Management & Reporting', 'Structuring operational data cleanly so daily order, dispatch, and stock reports are available on demand.'],
-  ['Inventory & Operational Management', 'Practical tracking systems tailored to your specific units, batches, or locations.'],
-  ['Business System Integration', 'Connecting existing billing, inventory, and CRM tools via APIs so data stays synchronized.'],
-  ['Custom Business Applications', 'Purpose-built web or internal applications engineered for your exact business rules.'],
-  ['Digital Product & Platform Development', 'End-to-end scoping, architecture, and MVP engineering for new B2B platforms.'],
+  ['Workflow Digitization', 'Replace paper logs and scattered spreadsheets with structured digital flows.'],
+  ['Business Process Automation', 'Automate routine alerts, calculations, and tool-to-tool handoffs.'],
+  ['Data Management & Reporting', 'Instant visibility into orders, dispatch, and stock levels.'],
+  ['Inventory & Operational Management', 'Track units, batches, and locations in real time.'],
+  ['Business System Integration', 'Sync billing, inventory, and CRM via clean APIs.'],
+  ['Custom Business Applications', 'Purpose-built internal or web apps matching your exact rules.'],
+  ['Digital Product & Platform Development', 'End-to-end scoping, architecture, and MVP delivery for B2B platforms.'],
 ];
 
 export default function SolutionsPage() {
@@ -31,7 +31,7 @@ export default function SolutionsPage() {
         index="04"
         eyebrow="SOLUTIONS"
         title="Practical Solutions for Operational Bottlenecks."
-        description="Instead of forcing your business into rigid, generic software, we design solutions around how your operations actually work."
+        description="Software tailored to how your operations actually work—never the other way around."
       />
 
       <Section theme="light">

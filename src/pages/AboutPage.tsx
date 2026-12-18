@@ -21,7 +21,7 @@ export default function AboutPage() {
         index="01"
         eyebrow="ABOUT LAUNCHLINK"
         title="Engineering Built on Business Understanding."
-        description="LaunchLink is an early-stage technology company focused on translating real-world business challenges into practical software, systems, and digital solutions."
+        description="We translate real operational bottlenecks into practical software and digital systems."
       />
 
       <Section theme="light">
@@ -38,7 +38,7 @@ export default function AboutPage() {
               Bridging Operations and Software
             </h2>
             <p data-split-scrub className="mt-4 text-base leading-relaxed text-[#111110]">
-              Many businesses know they have operational bottlenecks—disconnected spreadsheets, manual order tracking, or rigid software—but struggle to find a technology partner who takes the time to understand how their business actually works. LaunchLink exists to close that gap.
+              Businesses often outgrow spreadsheets and rigid tools before finding an engineering partner who understands how operations actually run. LaunchLink closes that gap.
             </p>
           </div>
           <div className="lg:col-span-6 divide-y divide-black/15 border-y border-black/15" data-reveal-group>
@@ -48,7 +48,7 @@ export default function AboutPage() {
               </p>
               <h3 className="mt-1.5 font-display text-lg font-semibold text-[#111110]">Mission</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#575652]">
-                To help businesses and founders solve operational and product challenges through clear analysis and practical software engineering.
+                Solve operational and product bottlenecks through clear analysis and practical engineering.
               </p>
             </div>
             <div data-reveal-item className="border-l-2 border-l-[#2938E8] pl-6 py-6">
@@ -57,7 +57,7 @@ export default function AboutPage() {
               </p>
               <h3 className="mt-1.5 font-display text-lg font-semibold text-[#111110]">Vision</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#575652]">
-                To build a trusted technology company known for operational clarity, disciplined engineering, and purposeful B2B software products.
+                Build dependable B2B software and custom systems known for operational clarity.
               </p>
             </div>
           </div>
@@ -108,7 +108,7 @@ export default function AboutPage() {
               Where We Are Today
             </h2>
             <p className="mt-3 leading-relaxed text-[#575652]">
-              We are an emerging technology company based in Tamil Nadu, India. We are actively developing internal B2B products (LaunchLink Main and TradeFlow) while partnering with businesses on custom software and operational engineering. We earn credibility through honest scope and reliable execution—never through exaggerated claims.
+              Based in Tamil Nadu, India—building internal B2B products (LaunchLink Main &amp; TradeFlow) alongside custom operational software.
             </p>
           </div>
           <div className="shrink-0">

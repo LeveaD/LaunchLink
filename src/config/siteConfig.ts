@@ -14,6 +14,7 @@ function isValidHttpUrl(value: string): boolean {
 
 const rawSiteUrl = cleanEnv(import.meta.env.VITE_SITE_URL);
 const rawFormEndpoint = cleanEnv(import.meta.env.VITE_FORM_ENDPOINT);
+const rawWhatsApp = cleanEnv(import.meta.env.VITE_CONTACT_WHATSAPP) || '+91 7395 984 231';
 
 export const siteConfig = {
   companyName: 'LaunchLink',
@@ -22,7 +23,8 @@ export const siteConfig = {
   contact: {
     email: cleanEnv(import.meta.env.VITE_CONTACT_EMAIL),
     phone: cleanEnv(import.meta.env.VITE_CONTACT_PHONE),
-    whatsapp: cleanEnv(import.meta.env.VITE_CONTACT_WHATSAPP),
+    whatsapp: rawWhatsApp,
+    whatsappDigits: rawWhatsApp.replace(/\D/g, '') || '917395984231',
     location: 'Tamil Nadu, India',
     address: cleanEnv(import.meta.env.VITE_CONTACT_ADDRESS),
   },

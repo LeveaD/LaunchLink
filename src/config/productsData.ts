@@ -21,9 +21,9 @@ export const launchLinkProducts: LaunchLinkProductItem[] = [
     name: 'LaunchLink Main',
     status: 'in-development',
     summary:
-      'B2B sourcing, ordering, and supply-chain coordination platform for FMCG retailers, wholesalers, and distributors. Not a consumer marketplace.',
+      'B2B sourcing and supply-chain platform for FMCG retailers, wholesalers, and distributors.',
     detailedSummary:
-      'A B2B sourcing, ordering, and supply-chain coordination platform for FMCG retailers, wholesalers, and distributors. It is not a generic consumer shopping marketplace.',
+      'B2B sourcing, ordering, and supply-chain coordination for FMCG retailers, wholesalers, and distributors.',
     availabilityNote: 'Currently in active development. Not yet commercially available.',
     ctaLabel: 'Enquire About LaunchLink Main',
     ctaTo: '/contact',
@@ -35,9 +35,9 @@ export const launchLinkProducts: LaunchLinkProductItem[] = [
     name: 'TradeFlow',
     status: 'in-development',
     summary:
-      'Field-service management SaaS direction for small trade businesses (HVAC/AC, electrical, plumbing, repair & maintenance).',
+      'Field-service SaaS for HVAC, electrical, plumbing, and maintenance teams.',
     detailedSummary:
-      'A field-service management SaaS direction designed for small trade businesses—including HVAC/AC, electrical, plumbing, and repair & maintenance teams.',
+      'Field-service scheduling, job tracking, and dispatch SaaS for HVAC/AC, electrical, plumbing, and maintenance teams.',
     availabilityNote: 'Currently in active development. Not yet commercially available.',
     ctaLabel: 'Enquire About TradeFlow',
     ctaTo: '/contact',
@@ -49,9 +49,9 @@ export const launchLinkProducts: LaunchLinkProductItem[] = [
     name: 'LaunchLink Documents',
     status: 'future-direction',
     summary:
-      'Planned document-related software direction aimed at simplifying how businesses organize and verify operational documents.',
+      'Organize, verify, and track operational documents cleanly.',
     detailedSummary:
-      'A planned document-related software direction aimed at simplifying how businesses organize, verify, and manage operational documents.',
+      'Structured operational document organization, verification, and audit trail software.',
     ctaLabel: 'Discuss This Direction',
     ctaTo: '/contact',
   },
@@ -62,9 +62,9 @@ export const launchLinkProducts: LaunchLinkProductItem[] = [
     name: 'LaunchLink Investments',
     status: 'future-direction',
     summary:
-      'Planned investment-related technology direction under early conceptual exploration.',
+      'Early-stage investment technology direction under exploration.',
     detailedSummary:
-      'A planned investment-related technology direction under early conceptual exploration.',
+      'Conceptual investment-related technology platform under early exploration.',
     ctaLabel: 'Discuss This Direction',
     ctaTo: '/contact',
   },

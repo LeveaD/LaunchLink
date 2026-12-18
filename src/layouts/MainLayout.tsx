@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Header } from '../components/navigation/Header';
 import { Footer } from '../components/navigation/Footer';
+import { CustomCursor } from '../components/ui/CustomCursor';
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
@@ -18,6 +19,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-dark-primary">
+      <CustomCursor />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

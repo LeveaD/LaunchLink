@@ -6,14 +6,14 @@ import { SeoHead } from '../components/seo/SeoHead';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const stages = [
-  ['01', 'Understand', 'Listen to your business context, goals, and constraints.', 'Initial Discovery Summary'],
-  ['02', 'Analyze', 'Map current workflows, spreadsheets, and operational bottlenecks.', 'Process & Bottleneck Analysis'],
-  ['03', 'Define', 'Establish clear problem boundaries, priorities, and practical scope.', 'Functional Scope Document'],
-  ['04', 'Architect', 'Design the database structure, system integrations, and technical foundation.', 'System Architecture Plan'],
-  ['05', 'Design', 'Create clean, usable interfaces tailored to the people who will actually use them.', 'UI/UX Wireframes & Prototypes'],
-  ['06', 'Develop', 'Build the application modularly with clean, maintainable code.', 'Working Software Increments'],
-  ['07', 'Validate', 'Test workflows against real operational scenarios, edge cases, and usability.', 'QA & Validation Sign-off'],
-  ['08', 'Support', 'Deploy cleanly, onboard your team, and provide structured ongoing support.', 'Live System & Support Plan'],
+  ['01', 'Understand', 'Map business context, goals, and real constraints.', 'Discovery Summary'],
+  ['02', 'Analyze', 'Audit workflows, spreadsheets, and bottlenecks.', 'Bottleneck Analysis'],
+  ['03', 'Define', 'Lock clear priorities and practical project scope.', 'Scope Document'],
+  ['04', 'Architect', 'Design schemas, integrations, and system foundation.', 'Architecture Plan'],
+  ['05', 'Design', 'Craft clean interfaces for daily operators.', 'UI/UX Prototypes'],
+  ['06', 'Develop', 'Build modular, maintainable software increments.', 'Working Software'],
+  ['07', 'Validate', 'Test edge cases against real operational scenarios.', 'QA Sign-off'],
+  ['08', 'Support', 'Deploy cleanly, onboard teams, and support growth.', 'Live Support Plan'],
 ];
 
 export default function ApproachPage() {
@@ -32,7 +32,7 @@ export default function ApproachPage() {
         index="06"
         eyebrow="OUR APPROACH"
         title="From Business Understanding to Working Systems."
-        description="Good software starts with understanding the business—not rushing to write code. Our 8-stage process adapts to each engagement's actual scope."
+        description="Good software starts with business clarity—not rushing to code. Eight disciplined stages sized to your scope."
       />
 
       <Section theme="light">

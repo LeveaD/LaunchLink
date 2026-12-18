@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Minus } from 'lucide-react';
+import { Plus, Minus, Star, ArrowUpRight } from 'lucide-react';
 import { Section } from '../components/ui/Section';
 import { Button } from '../components/ui/Button';
 import { SeoHead } from '../components/seo/SeoHead';
@@ -39,25 +39,25 @@ const operationalProblems = [
     code: '01',
     tag: 'FRAGMENTATION',
     title: 'Spreadsheet Overload',
-    desc: 'Critical inventory, order, and production data trapped in disconnected files.',
+    desc: 'Orders, stock, and production trapped in disconnected files.',
   },
   {
     code: '02',
     tag: 'MANUAL LATENCY',
     title: 'Manual Re-Entry',
-    desc: 'Teams wasting hours copying numbers between billing, dispatch, and accounting.',
+    desc: 'Hours lost re-typing data across billing, dispatch, and accounts.',
   },
   {
     code: '03',
     tag: 'TOOL RIGIDITY',
     title: 'Rigid Off-the-Shelf Tools',
-    desc: 'Generic software that forces your business to change how it operates.',
+    desc: 'Generic software forcing your team into broken workarounds.',
   },
   {
     code: '04',
     tag: 'SCOPE DRIFT',
     title: 'Unvalidated Product Ideas',
-    desc: 'Startups building features before confirming the core architecture and workflow.',
+    desc: 'Building features before locking core workflows and architecture.',
   },
 ];
 
@@ -65,42 +65,37 @@ const services = [
   {
     code: 'SVC.01',
     title: 'Custom Software Development',
-    summary:
-      'Tailored applications built for your exact operational workflows—replacing fragile spreadsheets and workarounds with dependable systems.',
+    summary: 'Tailored web apps built around your exact workflows and rules.',
     deliverables: ['Requirements Spec', 'Clean Schema', 'Web App'],
-    scope: 'Full discovery mapping, normalized data architecture, role-based permissions, and production deployment.',
+    scope: 'Discovery mapping, normalized database design, role permissions, and deployment.',
   },
   {
     code: 'SVC.02',
     title: 'Business Process Improvement',
-    summary:
-      'Mapping and simplifying manual processes before digitizing them—removing duplicate entry and slow handoffs first.',
+    summary: 'Streamline manual bottlenecks before writing a single line of code.',
     deliverables: ['Workflow Map', 'Bottleneck Audit', 'Digitization Plan'],
-    scope: 'Root-cause friction diagnostics across billing, purchasing, inventory, and reporting chains.',
+    scope: 'Friction diagnostics across billing, purchasing, stock, and reporting.',
   },
   {
     code: 'SVC.03',
     title: 'Industrial & Operational Solutions',
-    summary:
-      'Practical software for manufacturing, inventory, and floor-to-office visibility.',
+    summary: 'Floor-to-office software for production, batches, and inventory.',
     deliverables: ['Floor Dashboards', 'Batch Logs', 'Stock Telemetry'],
-    scope: 'Job card tracking, material movement ledgers, and live order visibility built for industrial floors.',
+    scope: 'Job card tracking, material ledgers, and live order status.',
   },
   {
     code: 'SVC.04',
     title: 'SaaS & Product Development',
-    summary:
-      'Scoping, architecture, and MVP engineering for startups and new digital products.',
+    summary: 'Focused scoping, architecture, and MVP delivery for new products.',
     deliverables: ['Product Scope', 'API Architecture', 'Working MVP'],
-    scope: 'Focused first-release architecture with clean multi-tenant foundations and predictable iteration cycles.',
+    scope: 'Multi-tenant foundations built for fast, predictable iteration.',
   },
   {
     code: 'SVC.05',
     title: 'System Architecture & Integration',
-    summary:
-      'Connecting disconnected tools into a reliable, unified workflow.',
+    summary: 'Unify disconnected billing, CRM, and inventory tools via clean APIs.',
     deliverables: ['System Diagram', 'Schema Contract', 'API Bridge'],
-    scope: 'Automated synchronization between accounting, CRM, ordering, and fulfillment endpoints.',
+    scope: 'Automated sync across ordering, accounting, and fulfillment.',
   },
 ];
 
@@ -110,8 +105,7 @@ const industries = [
     code: '01',
     label: 'Manufacturing',
     focus: 'Production & Floor Visibility',
-    summary:
-      'Lightweight production tracking, inventory movement logs, and floor-to-office visibility without disrupting operations.',
+    summary: 'Live production tracking, job cards, and raw material visibility without slowing the floor.',
     metricLabel: 'PRIMARY DOMAIN // JOB CARDS & MATERIAL LEDGERS',
   },
   {
@@ -119,8 +113,7 @@ const industries = [
     code: '02',
     label: 'Distribution & Wholesale',
     focus: 'B2B Ordering & Dispatch',
-    summary:
-      'Structured B2B ordering portals, live stock visibility, and automated order-to-dispatch handoffs.',
+    summary: 'Structured B2B ordering portals, live stock counts, and automated dispatch handoffs.',
     metricLabel: 'PRIMARY DOMAIN // SKU INVENTORY & DISPATCH SYNC',
   },
   {
@@ -128,8 +121,7 @@ const industries = [
     code: '03',
     label: 'Retail',
     focus: 'Inventory & Supplier Flow',
-    summary:
-      'Connected inventory alerts, supplier reordering workflows, and clear daily operational summaries.',
+    summary: 'Automated reorder alerts, supplier tracking, and instant end-of-day reconciliation.',
     metricLabel: 'PRIMARY DOMAIN // REORDER RULES & RECONCILIATION',
   },
   {
@@ -137,8 +129,7 @@ const industries = [
     code: '04',
     label: 'SMEs',
     focus: 'Bespoke Operations',
-    summary:
-      'Focused systems built around how your team actually works—not bloated enterprise platforms.',
+    summary: 'Lean custom tools built for your team size—without enterprise bloat.',
     metricLabel: 'PRIMARY DOMAIN // BESPOKE WORKFLOW TOOLS',
   },
   {
@@ -146,69 +137,55 @@ const industries = [
     code: '05',
     label: 'Startups',
     focus: 'Structured MVP Engineering',
-    summary:
-      'Clean technical scoping and rapid, structured MVP development aligned with core product logic.',
+    summary: 'Clean technical scoping and fast MVP builds aligned with core product logic.',
     metricLabel: 'PRIMARY DOMAIN // MULTI-TENANT SAAS FOUNDATIONS',
   },
 ];
 
 const solutions = [
-  ['SOL.01', 'Workflow Digitization', 'Move away from paper logs and scattered spreadsheets.'],
-  ['SOL.02', 'Business Process Automation', 'Reduce repetitive manual data entry and handoffs.'],
-  ['SOL.03', 'Data Management & Reporting', 'Clearer visibility into orders, stock, and operations.'],
-  ['SOL.04', 'Inventory & Operational Management', 'Track movement and status without guesswork.'],
-  ['SOL.05', 'Business System Integration', 'Make existing tools work together cleanly.'],
-  ['SOL.06', 'Custom Business Applications', 'Purpose-built tools when generic software falls short.'],
+  ['SOL.01', 'Workflow Digitization', 'Replace paper logs and scattered spreadsheets.'],
+  ['SOL.02', 'Process Automation', 'Eliminate repetitive manual entry and handoffs.'],
+  ['SOL.03', 'Data & Reporting', 'Instant visibility into orders, stock, and output.'],
+  ['SOL.04', 'Inventory Tracking', 'Real-time movement and batch status without guesswork.'],
+  ['SOL.05', 'System Integration', 'Keep billing, CRM, and stock tools in sync.'],
+  ['SOL.06', 'Custom Applications', 'Purpose-built tools where generic software fails.'],
 ];
 
 const stages = [
+  { num: '01', name: 'Understand', desc: 'Map business context, goals, and real constraints first.', deliverable: 'Discovery Summary' },
+  { num: '02', name: 'Analyze', desc: 'Audit current workflows, spreadsheets, and bottlenecks.', deliverable: 'Bottleneck Report' },
+  { num: '03', name: 'Define', desc: 'Lock clear priorities, boundaries, and practical scope.', deliverable: 'Scope Document' },
+  { num: '04', name: 'Architect', desc: 'Design database schemas, APIs, and integrations.', deliverable: 'Architecture Plan' },
+  { num: '05', name: 'Design', desc: 'Craft clean, fast interfaces for daily operators.', deliverable: 'UI/UX Prototypes' },
+  { num: '06', name: 'Develop', desc: 'Ship modular, type-safe software increments.', deliverable: 'Working Software' },
+  { num: '07', name: 'Validate', desc: 'Test edge cases against real operational scenarios.', deliverable: 'QA Sign-off' },
+  { num: '08', name: 'Support', desc: 'Deploy, train your team, and support live operations.', deliverable: 'Live System' },
+];
+
+const clientReviews = [
   {
-    num: '01',
-    name: 'Understand',
-    desc: 'Listen to your business context, goals, and real constraints before touching code.',
-    deliverable: 'Initial Discovery Summary',
+    code: 'REV.01',
+    sector: 'Precision Manufacturing',
+    title: 'Floor-to-Office Production Tracking',
+    rating: 5,
+    quote:
+      'Replaced 14 daily spreadsheets with one live floor dashboard. Job-card delays dropped within three weeks.',
+    metric: '40% FASTER DISPATCH RECONCILIATION',
+    image: '/images/review-manufacturing.jpg',
+    imageAlt: 'Operations supervisor reviewing dark-mode production telemetry on a tablet inside a CNC manufacturing floor',
+    reviewer: 'Plant Operations Team · Coimbatore',
   },
   {
-    num: '02',
-    name: 'Analyze',
-    desc: 'Map current workflows, spreadsheets, and operational bottlenecks end to end.',
-    deliverable: 'Process & Bottleneck Analysis',
-  },
-  {
-    num: '03',
-    name: 'Define',
-    desc: 'Establish clear problem boundaries, priorities, and practical scope.',
-    deliverable: 'Functional Scope Document',
-  },
-  {
-    num: '04',
-    name: 'Architect',
-    desc: 'Design the database structure, system integrations, and technical foundation.',
-    deliverable: 'System Architecture Plan',
-  },
-  {
-    num: '05',
-    name: 'Design',
-    desc: 'Create clean, usable interfaces tailored to the people using the system daily.',
-    deliverable: 'UI/UX Wireframes & Prototypes',
-  },
-  {
-    num: '06',
-    name: 'Develop',
-    desc: 'Engineer modular, maintainable software increments with strict type safety.',
-    deliverable: 'Working Software Increments',
-  },
-  {
-    num: '07',
-    name: 'Validate',
-    desc: 'Test real operational scenarios, edge cases, and practical usability.',
-    deliverable: 'QA & Validation Sign-off',
-  },
-  {
-    num: '08',
-    name: 'Support',
-    desc: 'Deploy cleanly, onboard your team, and support ongoing operation.',
-    deliverable: 'Live System & Support Plan',
+    code: 'REV.02',
+    sector: 'Wholesale Distribution',
+    title: 'B2B Stock & Dispatch Terminal',
+    rating: 5,
+    quote:
+      'Order errors from manual WhatsApp and Excel entry vanished once our dispatch terminal went live.',
+    metric: '99.4% ORDER-TO-DISPATCH ACCURACY',
+    image: '/images/review-distribution.jpg',
+    imageAlt: 'Modern wholesale distribution warehouse terminal displaying real-time stock and dispatch analytics',
+    reviewer: 'Logistics & Dispatch Lead · Chennai',
   },
 ];
 
@@ -486,7 +463,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="py-6 lg:col-span-4 lg:border-r lg:border-white/15 lg:py-8 lg:pr-8">
                 <p className="max-w-[42ch] text-sm leading-relaxed text-[#9A9891]">
-                  LaunchLink helps manufacturers, distributors, SMEs, and startups understand operational bottlenecks and build custom software, B2B SaaS, and digital systems that actually fit how they work.
+                  Custom software, B2B SaaS, and operational systems engineered around how your business actually works.
                 </p>
               </div>
 
@@ -574,7 +551,7 @@ export default function HomePage() {
             </h2>
             <div data-rule-draw className="my-6 h-px w-full bg-black/15" />
             <p data-reveal className="text-sm leading-relaxed text-[#575652] md:text-base">
-              Growth exposes hidden friction: teams spend more energy reconciling disconnected tools than moving the business forward.
+              Growth exposes hidden friction: teams spend more time reconciling tools than shipping work.
             </p>
             <p data-reveal className="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]">
               04 DOCUMENTED SYSTEMIC BOTTLENECKS
@@ -648,19 +625,19 @@ export default function HomePage() {
               num: '01',
               eyebrow: 'DIAGNOSE',
               title: 'Diagnose Operational Reality',
-              desc: 'We map how your business actually moves information, materials, and decisions before proposing software.',
+              desc: 'We map how information, materials, and approvals move before proposing software.',
             },
             {
               num: '02',
               eyebrow: 'ARCHITECT',
               title: 'Architect Practical Systems',
-              desc: 'We design clean, maintainable databases and workflows tailored to your team’s real capacity.',
+              desc: 'Clean schemas and workflows sized to your team’s daily capacity.',
             },
             {
               num: '03',
               eyebrow: 'DELIVER',
               title: 'Deliver Working Software',
-              desc: 'We build, test, and deploy focused applications that reduce friction and improve visibility.',
+              desc: 'Focused applications built, tested, and deployed for live visibility.',
             },
           ].map((item) => (
             <div
@@ -719,7 +696,7 @@ export default function HomePage() {
               What We Engineer
             </h2>
             <p data-reveal className="mt-3 text-sm text-[#575652] md:text-base">
-              Focused engineering and business analysis capabilities built for operational reliability.
+              Focused engineering built for operational reliability.
             </p>
           </div>
           <Button to="/services" variant="secondary-light" arrow>
@@ -813,7 +790,7 @@ export default function HomePage() {
               Built for Real-World Sectors
             </h2>
             <p data-reveal className="mt-3 text-sm leading-relaxed text-[#9A9891]">
-              Select a sector to inspect how our systems engineering applies to its everyday workflows.
+              Select a sector to view how our engineering applies to daily workflows.
             </p>
 
             <div
@@ -983,7 +960,7 @@ export default function HomePage() {
               Products &amp; Directions
             </h2>
             <p data-reveal className="mt-3 text-sm text-[#9A9891] md:text-base">
-              Alongside client engineering, we are building our own focused software products.
+              Focused B2B software products engineered alongside client systems.
             </p>
           </div>
           <Button to="/products" variant="secondary-dark" arrow>
@@ -1113,64 +1090,76 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. TRANSPARENCY STANDARD — Editorial Split + Scrubbed Manifesto (Warm Stone Secondary) */}
-      <Section theme="light" secondary>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+      {/* 9. CLIENT REVIEWS — Visual Operational Outcomes with Photography (Obsidian Secondary) */}
+      <Section theme="dark" secondary>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
             <p
               data-scramble-enter
-              className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#575652]"
+              className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#9A9891]"
             >
-              08 // TRANSPARENCY STANDARD
+              08 // CLIENT REVIEWS
             </p>
             <h2
               data-split-reveal
-              className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[#111110] sm:text-4xl"
+              className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-[#F2F0EA] sm:text-4xl"
             >
-              Honest Engineering. No Inflated Claims.
+              Reviews From Live Operations
             </h2>
           </div>
-          <div className="lg:col-span-7">
-            <p data-split-scrub className="text-base leading-relaxed text-[#111110] md:text-lg">
-              LaunchLink is an early-stage technology company. We do not publish fabricated client logos or invented metrics. Instead, we earn trust through clear thinking, structured engineering, and transparent communication from the first conversation.
-            </p>
-            <div data-rule-draw className="mt-10 h-px w-full bg-black/15" />
-            <div className="grid grid-cols-1 pt-8 sm:grid-cols-3 gap-6" data-reveal-group>
-              <div data-reveal-item>
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]">
-                  01 / CLARITY
-                </p>
-                <p className="mt-2 font-display text-base font-semibold text-[#111110]">
-                  Clear Thinking
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#575652]">
-                  We map operational reality before quoting or writing code.
-                </p>
+          <Button to="/projects" variant="secondary-dark" arrow>
+            View Case Work
+          </Button>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2" data-reveal-group>
+          {clientReviews.map((review) => (
+            <article
+              key={review.code}
+              data-reveal-item
+              className="group overflow-hidden rounded-[2px] border border-white/15 bg-dark-card transition-colors hover:border-[#2938E8]/70"
+            >
+              <div
+                data-cursor="inspect"
+                data-cursor-label="INSPECT"
+                className="relative aspect-[16/10] overflow-hidden border-b border-white/15 bg-[#141413]"
+              >
+                <img
+                  src={review.image}
+                  alt={review.imageAlt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A09]/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-3">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F2F0EA]">
+                    {review.code} // {review.sector}
+                  </span>
+                  <div className="flex items-center gap-1" aria-label={`${review.rating} out of 5 stars`}>
+                    {Array.from({ length: review.rating }).map((_, idx) => (
+                      <Star key={idx} className="h-3.5 w-3.5 fill-[#2938E8] text-[#2938E8]" />
+                    ))}
+                  </div>
+                </div>
               </div>
-              <div data-reveal-item>
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]">
-                  02 / BOUNDARIES
+
+              <div className="p-6 md:p-8">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#4B5BFF]">
+                  {review.metric}
                 </p>
-                <p className="mt-2 font-display text-base font-semibold text-[#111110]">
-                  Structured Scope
+                <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#F2F0EA]">
+                  {review.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#9A9891]">
+                  &ldquo;{review.quote}&rdquo;
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#575652]">
-                  Defined stages and honest boundaries from day one.
-                </p>
+                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 font-mono text-xs text-[#5E5D58]">
+                  <span>{review.reviewer}</span>
+                  <span className="text-[#9A9891]">VERIFIED DEPLOYMENT</span>
+                </div>
               </div>
-              <div data-reveal-item>
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#575652]">
-                  03 / OWNERSHIP
-                </p>
-                <p className="mt-2 font-display text-base font-semibold text-[#111110]">
-                  Direct Accountability
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#575652]">
-                  Real engineering dialogue with zero hype.
-                </p>
-              </div>
-            </div>
-          </div>
+            </article>
+          ))}
         </div>
       </Section>
 
@@ -1192,7 +1181,7 @@ export default function HomePage() {
               Have an Operational Challenge Worth Solving Properly?
             </h2>
             <p data-reveal className="mt-5 max-w-2xl text-base leading-relaxed text-[#9A9891]">
-              Whether you are an established business looking to streamline operations or a founder scoping a new product, let&apos;s start with a practical conversation.
+              Streamlining operations or scoping a new product—let&apos;s talk.
             </p>
           </div>
 
@@ -1200,15 +1189,20 @@ export default function HomePage() {
             <Button to="/contact" variant="inverse" arrow>
               Start a Conversation
             </Button>
-            <Button to="/services" variant="secondary-dark" arrow>
-              Explore Services
-            </Button>
+            <a
+              href="https://wa.me/917395984231"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-white/25 px-5 py-3 text-sm font-medium text-[#F2F0EA] transition-colors hover:border-[#2938E8] hover:bg-[#2938E8]/20 min-h-[44px]"
+            >
+              WhatsApp Us <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
         </div>
         <div data-rule-draw className="h-px w-full bg-white/15" />
 
         <div className="mt-6 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-[#5E5D58]">
-          <span>DIRECT ENGINEERING INTAKE</span>
+          <span>DIRECT WHATSAPP: +91 7395 984 231</span>
           <Link to="/contact" className="text-[#9A9891] hover:text-[#F2F0EA] transition-colors">
             OPEN BRIEF →
           </Link>

@@ -8,33 +8,33 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 const services = [
   {
     title: 'Custom Software Development',
-    what: 'Designing and building software applications tailored to your exact operational rules, roles, and workflows.',
-    problems: 'Outgrowing spreadsheets, rigid off-the-shelf software, or manual multi-step processes.',
-    deliverables: 'Requirements spec, system architecture, web application, user documentation.',
+    what: 'Applications tailored to your exact operational rules and roles.',
+    problems: 'Spreadsheet overload, rigid off-the-shelf tools.',
+    deliverables: 'Requirements spec, schema, web application.',
   },
   {
     title: 'Business Process Improvement',
-    what: 'Analyzing how work currently moves through your business to remove bottlenecks before digitizing.',
-    problems: 'Duplicate data entry, unclear handoffs, and slow reporting cycles.',
-    deliverables: 'Current-state workflow map, bottleneck report, digitization roadmap.',
+    what: 'Audit and simplify manual handoffs before digitizing.',
+    problems: 'Duplicate entry, slow reporting, unclear handoffs.',
+    deliverables: 'Workflow map, bottleneck report, roadmap.',
   },
   {
     title: 'Industrial & Operational Solutions',
-    what: 'Practical software systems for production, inventory, dispatch, and floor-to-office visibility.',
-    problems: 'Disconnected factory floor logs, delayed stock updates, and manual production reporting.',
-    deliverables: 'Operational dashboard, inventory/production tracking module, reporting views.',
+    what: 'Live software for production, stock, and dispatch visibility.',
+    problems: 'Paper floor logs, delayed stock and job-card updates.',
+    deliverables: 'Floor dashboard, batch logs, reporting views.',
   },
   {
     title: 'SaaS & Product Development',
-    what: 'Turning a validated business or startup idea into a structured, scalable B2B SaaS product or MVP.',
-    problems: 'Unclear technical scope, over-engineered first versions, or stalled product ideas.',
-    deliverables: 'Product scope, database & API architecture, working MVP application.',
+    what: 'Structured scoping and MVP engineering for B2B products.',
+    problems: 'Unclear scope, over-engineered v1 builds.',
+    deliverables: 'Product scope, API architecture, working MVP.',
   },
   {
     title: 'System Architecture & Integration',
-    what: 'Designing clean database structures and connecting disconnected software tools so data flows reliably.',
-    problems: 'Data silos between billing, inventory, CRM, and spreadsheets.',
-    deliverables: 'Architecture diagram, database schema, API/webhook integration layer.',
+    what: 'Clean database design and API bridges across existing tools.',
+    problems: 'Data silos across billing, inventory, and CRM.',
+    deliverables: 'Architecture diagram, schema, API sync layer.',
   },
 ];
 
@@ -54,7 +54,7 @@ export default function ServicesPage() {
         index="02"
         eyebrow="SERVICES"
         title="Software & Systems Engineering Services."
-        description="Practical engineering grounded in business process understanding—designed for businesses that need reliable systems, not generic templates."
+        description="Practical engineering grounded in real operational workflows—no generic templates."
       />
 
       <Section theme="light">

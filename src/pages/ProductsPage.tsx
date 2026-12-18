@@ -48,7 +48,7 @@ export default function ProductsPage() {
         index="05"
         eyebrow="PRODUCTS"
         title="Our Product Portfolio & Direction."
-        description="Alongside custom engineering for businesses, LaunchLink is building focused B2B software products. We communicate our product statuses transparently."
+        description="Focused B2B software products built alongside custom client engineering."
       />
 
       <Section theme="light">

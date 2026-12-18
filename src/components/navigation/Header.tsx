@@ -177,7 +177,7 @@ export function Header() {
             className="group flex items-center gap-3 font-display text-lg font-bold tracking-[-0.03em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2938E8] rounded-[2px]"
           >
             <BrandMark className="h-5 w-5 transition-transform duration-300 group-hover:rotate-90" />
-            <span>LaunchLink</span>
+            <span className={isLight ? 'text-[#2938E8]' : 'text-[#4B5BFF]'}>LaunchLink</span>
           </Link>
 
           {/* Desktop Navigation — Direct Hairline Plane with Kinetic Active Rule */}

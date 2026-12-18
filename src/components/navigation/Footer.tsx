@@ -22,7 +22,7 @@ export function Footer() {
 
     let mounted = true;
     let split: SplitText | null = null;
-    const ctx = gsap.context(() => {}, scope);
+    const ctx = gsap.context(() => { }, scope);
 
     const fontsReady =
       typeof document !== 'undefined' && document.fonts?.ready
@@ -72,13 +72,13 @@ export function Footer() {
           <div className="lg:col-span-5 lg:pr-8">
             <Link
               to="/"
-              className="inline-flex items-center gap-3 font-display text-lg font-bold tracking-[-0.03em] text-[#F2F0EA]"
+              className="inline-flex items-center gap-3 font-display text-lg font-bold tracking-[-0.03em] text-[#4B5BFF]"
             >
-              <BrandMark className="h-5 w-5" />
+              <BrandMark className="h-5 w-5 text-[#F2F0EA]" />
               <span>{siteConfig.companyName}</span>
             </Link>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-[#9A9891]">
-              {siteConfig.tagline} Practical software, systems, and digital solutions engineered around real operational workflows.
+              {siteConfig.tagline} Practical software engineered for real operations.
             </p>
             <div className="mt-6 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.1em] text-[#5E5D58]">
               <span className="h-1.5 w-1.5 bg-[#2938E8]" aria-hidden="true" />
@@ -157,6 +157,18 @@ export function Footer() {
                   Start a Conversation →
                 </Link>
               </li>
+              {contact.whatsapp && (
+                <li>
+                  <a
+                    href={`https://wa.me/${contact.whatsappDigits}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-[#F2F0EA] transition-colors"
+                  >
+                    WhatsApp: {contact.whatsapp} <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </li>
+              )}
               {contact.email && (
                 <li>
                   <a href={`mailto:${contact.email}`} className="hover:text-[#F2F0EA] transition-colors">
@@ -208,7 +220,7 @@ export function Footer() {
         <div aria-hidden="true" className="select-none overflow-hidden py-8 md:py-12">
           <p
             ref={wordmarkRef}
-            className="font-display font-bold uppercase tracking-[-0.055em] leading-[0.82] text-[14.2vw] xl:text-[184px] text-[#F2F0EA]/[0.06] whitespace-nowrap"
+            className="font-display font-bold uppercase tracking-[-0.055em] leading-[0.82] text-[14.2vw] xl:text-[184px] text-[#3546F5] whitespace-nowrap"
           >
             LAUNCHLINK
           </p>

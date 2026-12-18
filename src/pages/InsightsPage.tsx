@@ -28,7 +28,7 @@ export default function InsightsPage() {
         index="08"
         eyebrow="INSIGHTS"
         title="Engineering & Operational Perspectives."
-        description="Practical writing on business process improvement, custom software, industrial technology, and B2B SaaS engineering."
+        description="Concise notes on workflow automation, industrial tech, and B2B SaaS engineering."
       />
 
       <Section theme="light">

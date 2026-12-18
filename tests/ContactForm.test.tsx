@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { MotionConfig } from 'framer-motion';
 import ContactPage from '../src/pages/ContactPage';
-import { submitEnquiry } from '../src/services/enquiryService';
+import { buildWhatsAppEnquiryUrl, submitEnquiry } from '../src/services/enquiryService';
 
 function renderContact() {
   return render(
@@ -26,6 +26,34 @@ describe('Contact Form Validation & Submission', () => {
         /Please enter your name and a valid business email/i
       );
     });
+  });
+
+  it('builds direct WhatsApp enquiry URL for +91 7395 984 231 and sends on submit', async () => {
+    const openMock = vi.spyOn(window, 'open').mockImplementation(() => ({}) as Window);
+    const url = buildWhatsAppEnquiryUrl({
+      enquiryPath: 'business-problem',
+      name: 'Aarav',
+      businessEmail: 'aarav@company.com',
+      description: 'Need workflow digitization',
+      businessName: 'Apex Precision',
+    });
+    expect(url).toContain('https://wa.me/917395984231?text=');
+    expect(decodeURIComponent(url)).toContain('Aarav');
+    expect(decodeURIComponent(url)).toContain('Apex Precision');
+
+    renderContact();
+    fireEvent.change(screen.getByLabelText(/Name \*/i), { target: { value: 'Aarav' } });
+    fireEvent.change(screen.getByLabelText(/Business Email \*/i), { target: { value: 'aarav@company.com' } });
+    fireEvent.change(screen.getByLabelText(/Enquiry Summary \*/i), { target: { value: 'Need workflow automation' } });
+    fireEvent.click(screen.getByRole('button', { name: /Send Enquiry/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/Enquiry Ready on WhatsApp/i)).toBeInTheDocument();
+      const waLink = screen.getByRole('link', { name: /Send on WhatsApp/i });
+      expect(waLink).toHaveAttribute('href', expect.stringContaining('https://wa.me/917395984231?text='));
+    });
+
+    openMock.mockRestore();
   });
 
   it('shows validation error on invalid email', async () => {
