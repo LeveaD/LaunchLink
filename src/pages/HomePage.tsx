@@ -5,7 +5,10 @@ import { Section } from '../components/ui/Section';
 import { Button } from '../components/ui/Button';
 import { SeoHead } from '../components/seo/SeoHead';
 import { WebGLHeroHeading } from '../components/webgl/WebGLHeroHeading';
-import { WebGLHeroAsciiBackdrop } from '../components/webgl/WebGLHeroAsciiBackdrop';
+import {
+  WebGLHeroSystemsTerrain,
+  type TerrainStageIndex,
+} from '../components/webgl/WebGLHeroSystemsTerrain';
 import { WebGLRevealCardGrid } from '../components/webgl/WebGLRevealCardGrid';
 import { launchLinkProducts } from '../config/productsData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -237,12 +240,26 @@ export default function HomePage() {
   const processBusRef = useRef<SVGLineElement>(null);
   const stageCodeRef = useRef<HTMLSpanElement>(null);
 
-  const [heroCoordIdx, setHeroCoordIdx] = useState(0);
+  const [heroCoordIdx, setHeroCoordIdx] = useState<TerrainStageIndex>(2);
+  const [heroPlinthPaused, setHeroPlinthPaused] = useState(false);
+  const [heroPinnedByUser, setHeroPinnedByUser] = useState(false);
   const [expandedService, setExpandedService] = useState<string>('SVC.01');
   const [activeIndustry, setActiveIndustry] = useState<string>(industries[0].id);
   const [activeStageIndex, setActiveStageIndex] = useState<number>(0);
 
   useScrollReveal(pageRef);
+
+  // Gentle auto-cycle across Hero architecture stages (pauses on plinth hover or user selection)
+  useEffect(() => {
+    if (heroPlinthPaused || heroPinnedByUser) return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setHeroCoordIdx((prev) => (((prev + 1) % 3) as TerrainStageIndex));
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [heroPlinthPaused, heroPinnedByUser]);
 
   // 1. Hero Architectural Frame Choreography (synchronized around locked WebGLHeroHeading)
   useEffect(() => {
@@ -433,9 +450,16 @@ export default function HomePage() {
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-film-grain" />
 
-        <div className="mx-auto flex min-h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-72px)] max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 pt-6 lg:pt-8">
+        {/* Full-Viewport Analytic 3D Systems Topography + Live 90-Degree Routing Packets */}
+        <WebGLHeroSystemsTerrain
+          activeStage={heroCoordIdx}
+          trackingSurfaceRef={heroSectionRef}
+          className="absolute inset-0 z-[2]"
+        />
+
+        <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-72px)] max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 pt-6 lg:pt-8">
           {/* Top Coordinate Baseline */}
-          <div className="relative z-10">
+          <div>
             <div className="flex items-center justify-between pb-4 font-mono text-[11px] uppercase tracking-[0.14em]">
               <p className="text-[#9A9891]">
                 <span className="text-[#2938E8] font-semibold">00</span> //{' '}
@@ -449,24 +473,15 @@ export default function HomePage() {
           </div>
 
           {/* Primary 11-Column WebGL Caustics Headline */}
-          <div className="relative z-10 my-auto py-12 lg:py-16">
+          <div className="my-auto py-12 lg:py-16">
             <WebGLHeroHeading
               lines={HERO_HEADLINE_LINES}
               className="max-w-6xl font-display text-[2.45rem] font-bold leading-[1.01] tracking-[-0.04em] text-[#F2F0EA] sm:text-6xl lg:text-[4.75rem] xl:text-[5.5rem]"
             />
           </div>
 
-          {/* Live Passive-Tracked GPU 3D ASCII Sculpture: in-flow on <lg, full-bleed right-anchored on lg+ */}
-          <div className="pointer-events-none flex justify-center pb-6 lg:pb-0 lg:block lg:absolute lg:z-[5] lg:right-2 xl:right-3 lg:top-20">
-            <WebGLHeroAsciiBackdrop
-              geometry="launchlink"
-              trackingSurfaceRef={heroSectionRef}
-              className="h-[260px] w-[260px] sm:h-[320px] sm:w-[320px] lg:h-[340px] lg:w-[340px] xl:h-[390px] xl:w-[390px] text-[#F2F0EA]"
-            />
-          </div>
-
           {/* Bottom Architectural Datum Plinth */}
-          <div className="relative z-10">
+          <div>
             <div ref={heroBottomRuleRef} className="h-px w-full bg-white/15" />
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="py-6 lg:col-span-4 lg:border-r lg:border-white/15 lg:py-8 lg:pr-8">
@@ -484,21 +499,30 @@ export default function HomePage() {
                 </Button>
               </div>
 
-              <div className="border-t border-white/10 py-6 lg:col-span-3 lg:border-t-0 lg:py-8 lg:pl-8 flex flex-col justify-center">
+              <div
+                className="border-t border-white/10 py-6 lg:col-span-3 lg:border-t-0 lg:py-8 lg:pl-8 flex flex-col justify-center"
+                onMouseEnter={() => setHeroPlinthPaused(true)}
+                onMouseLeave={() => setHeroPlinthPaused(false)}
+              >
                 <div className="space-y-2.5">
                   {HERO_COORDINATES.map((coord, idx) => {
-                    const isActive = heroCoordIdx === idx;
+                    const stageIdx = idx as TerrainStageIndex;
+                    const isActive = heroCoordIdx === stageIdx;
                     return (
                       <button
                         key={coord.num}
                         type="button"
+                        aria-pressed={isActive}
                         onMouseEnter={(e) => {
-                          setHeroCoordIdx(idx);
+                          setHeroCoordIdx(stageIdx);
                           const lbl = e.currentTarget.querySelector<HTMLElement>('[data-coord-name]');
                           if (lbl) scrambleTelemetry(lbl, `${coord.num} / ${coord.label}`, 0.28);
                         }}
-                        onFocus={() => setHeroCoordIdx(idx)}
-                        onClick={() => setHeroCoordIdx(idx)}
+                        onFocus={() => setHeroCoordIdx(stageIdx)}
+                        onClick={() => {
+                          setHeroCoordIdx(stageIdx);
+                          setHeroPinnedByUser(true);
+                        }}
                         className="flex w-full items-center justify-between gap-2 text-left font-mono text-xs transition-colors"
                       >
                         <span className="flex items-center gap-2.5 whitespace-nowrap">
